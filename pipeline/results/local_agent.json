@@ -1,0 +1,2927 @@
+{
+  "status": "evaluated",
+  "model": "kklt_one_modulus",
+  "seed": 41,
+  "endpoint": "reduced_ds",
+  "features": [
+    "w0_abs",
+    "np_prefactor",
+    "np_exponent",
+    "uplift_ratio",
+    "correction_ratio",
+    "uplift_power",
+    "correction_power"
+  ],
+  "scope": "One ansatz, fixed grid. Each block holds out a distinct |W0|/A. The parameter a rescales the axes of the normalized potential.",
+  "baseline": "Training-selected small |W0| cut or constant. This EFT has no LCS coordinate.",
+  "protocol": "Audit blocks never supply observations or feedback to either proposer. Prospective batches are case-selected.",
+  "grid_points": 1440,
+  "distinct_profiles": 360,
+  "seed_points": 96,
+  "development_checks": 192,
+  "audit_checks": 72,
+  "unqueried": 96,
+  "rounds": [
+    {
+      "round": 1,
+      "labeled_before": 96,
+      "rule": {
+        "conditions": [
+          {
+            "op": "sum",
+            "fields": [
+              "correction_ratio",
+              "uplift_ratio"
+            ],
+            "cmp": ">=",
+            "cut": 1.0
+          },
+          {
+            "op": "sum",
+            "fields": [
+              "correction_ratio",
+              "uplift_ratio"
+            ],
+            "cmp": "<=",
+            "cut": 3.0
+          },
+          {
+            "op": "sum",
+            "fields": [
+              "correction_ratio",
+              "uplift_ratio"
+            ],
+            "cmp": ">=",
+            "cut": 0.0
+          }
+        ],
+        "expression": "(correction_ratio + uplift_ratio) >= 1 AND (correction_ratio + uplift_ratio) <= 3 AND (correction_ratio + uplift_ratio) >= 0"
+      },
+      "provider": "gemma3:4b",
+      "symbolic_search": {
+        "status": "evaluated",
+        "target": "reduced_ds",
+        "group": "shape_block",
+        "seed": 41,
+        "reasons": [],
+        "rule": {
+          "conditions": [
+            {
+              "op": "sum",
+              "fields": [
+                "correction_ratio",
+                "uplift_ratio"
+              ],
+              "cmp": ">=",
+              "cut": 1.05
+            },
+            {
+              "op": "sum",
+              "fields": [
+                "correction_ratio",
+                "uplift_ratio"
+              ],
+              "cmp": "<=",
+              "cut": 3.0
+            }
+          ],
+          "expression": "(correction_ratio + uplift_ratio) >= 1.05 AND (correction_ratio + uplift_ratio) <= 3.0"
+        },
+        "baseline_rule": {
+          "conditions": [
+            {
+              "op": "value",
+              "fields": [
+                "w0_abs"
+              ],
+              "cmp": "<=",
+              "cut": 0.00019999999999999998
+            }
+          ],
+          "expression": "w0_abs <= 0.00019999999999999998"
+        },
+        "statement": "In independent groups of this cohort, the condition (correction_ratio + uplift_ratio) >= 1.05 AND (correction_ratio + uplift_ratio) <= 3.0 predicts enrichment of reduced_ds = 1.",
+        "dominant_variables": [
+          "correction_ratio",
+          "uplift_ratio"
+        ],
+        "excluded_features": {
+          "uplift_power": "Constant in training",
+          "correction_power": "Constant in training"
+        },
+        "heldout": {
+          "rows": 36,
+          "candidate_evaluable_rows": 36,
+          "baseline_evaluable_rows": 36,
+          "paired_rows": 36,
+          "paired_groups": 6,
+          "estimand": "Complete paired records, weighted equally per group, then equally per endpoint class for balanced accuracy.",
+          "paired_confusion_counts": {
+            "true_positive": 15,
+            "false_positive": 2,
+            "true_negative": 19,
+            "false_negative": 0
+          },
+          "counterexamples": [
+            {
+              "id": "kklt_one_modulus-0beb0e86b0c8d71b107d",
+              "group": "3/8500",
+              "values": {
+                "correction_ratio": 0.0,
+                "uplift_ratio": 3.0
+              }
+            },
+            {
+              "id": "kklt_one_modulus-d6b255f18fdc8971c7fb",
+              "group": "1/10000",
+              "values": {
+                "correction_ratio": 0.0,
+                "uplift_ratio": 3.0
+              }
+            }
+          ],
+          "balanced_accuracy": 0.9523809523809523,
+          "baseline_balanced_accuracy": 0.5285714285714286,
+          "gain": 0.42380952380952375,
+          "sensitivity": 1.0,
+          "specificity": 0.9047619047619048,
+          "positive_predictive_value": 0.8823529411764706,
+          "prevalence": 0.4166666666666667,
+          "balanced_accuracy_ci95": [
+            0.8947368421052632,
+            1.0
+          ],
+          "gain_ci95": [
+            0.33125000000000004,
+            0.5162337662337662
+          ],
+          "bootstrap_valid_draws": 499,
+          "bootstrap_draws": 499,
+          "interval_method": "Percentiles from resampling entire held-out groups; draws missing either class are omitted.",
+          "paired_group_randomization_p": 0.015625,
+          "randomization_draws": 64,
+          "randomization_exact": true,
+          "null_hypothesis": "Exchanging the two frozen predictors within any held-out group leaves the joint prediction distribution unchanged."
+        },
+        "counts": {
+          "input": 96,
+          "unlabeled": 0,
+          "invalid_label": 0,
+          "missing_group": 0,
+          "eligible": 96,
+          "positives": 38,
+          "negatives": 58,
+          "groups": 16
+        },
+        "cohort": {
+          "source": [
+            "https://arxiv.org/abs/hep-th/0301240"
+          ],
+          "evidence_tier": [
+            "reduced_eft"
+          ],
+          "model": [
+            "kklt_one_modulus"
+          ]
+        },
+        "split": {
+          "train_groups": [
+            "1/13000",
+            "1/130000",
+            "1/1700",
+            "1/17000",
+            "1/170000",
+            "1/600",
+            "1/6000",
+            "1/60000",
+            "1/85000",
+            "3/10000"
+          ],
+          "heldout_groups": [
+            "1/10000",
+            "1/100000",
+            "1/2000",
+            "1/8500",
+            "3/17000",
+            "3/8500"
+          ],
+          "train_rows": 60,
+          "heldout_rows": 36
+        },
+        "training": {
+          "candidate_rules_scored": 1377,
+          "interaction_shortlist": [
+            "correction_ratio",
+            "uplift_ratio",
+            "np_prefactor",
+            "w0_abs",
+            "np_exponent"
+          ],
+          "permitted_additive_groups": [
+            [
+              "uplift_ratio",
+              "correction_ratio"
+            ]
+          ],
+          "univariate_balanced_accuracy": {
+            "w0_abs": 0.5669800235017628,
+            "np_prefactor": 0.6022326674500589,
+            "np_exponent": 0.5358401880141009,
+            "uplift_ratio": 0.6486486486486488,
+            "correction_ratio": 0.6780258519388955
+          },
+          "selected_variable_ablation_within_search_library": {
+            "correction_ratio": {
+              "best_training_score_without": 0.8213866039952997,
+              "selected_minus_alternative": 0.1380728554641597
+            },
+            "uplift_ratio": {
+              "best_training_score_without": 0.6886016451233843,
+              "selected_minus_alternative": 0.27085781433607514
+            }
+          },
+          "selected_balanced_accuracy": 0.9594594594594594,
+          "baseline_balanced_accuracy": 0.5669800235017628
+        },
+        "baseline": {
+          "requested": [
+            "w0_abs"
+          ],
+          "available": [
+            "w0_abs"
+          ],
+          "full_coverage": true,
+          "training_policy": "Search one cut or two-cut conjunctions on training quantiles. Small |W0| uses <=; LCS depth uses >=. A constant predictor is also eligible."
+        },
+        "falsification": "Measure reduced_ds on a new cohort with the same endpoint and conventions. A balanced accuracy at or below 0.5 contradicts directional enrichment.",
+        "supports_gain_over_requested_baseline": true
+      },
+      "model_proposals": [
+        {
+          "model": "gemma3:4b",
+          "rule": {
+            "conditions": [
+              {
+                "op": "sum",
+                "fields": [
+                  "correction_ratio",
+                  "uplift_ratio"
+                ],
+                "cmp": ">=",
+                "cut": 1.0
+              },
+              {
+                "op": "sum",
+                "fields": [
+                  "correction_ratio",
+                  "uplift_ratio"
+                ],
+                "cmp": "<=",
+                "cut": 3.0
+              },
+              {
+                "op": "sum",
+                "fields": [
+                  "correction_ratio",
+                  "uplift_ratio"
+                ],
+                "cmp": ">=",
+                "cut": 0.0
+              }
+            ],
+            "expression": "(correction_ratio + uplift_ratio) >= 1 AND (correction_ratio + uplift_ratio) <= 3 AND (correction_ratio + uplift_ratio) >= 0"
+          },
+          "observations_shown": {
+            "current_rule": {
+              "conditions": [
+                {
+                  "op": "sum",
+                  "fields": [
+                    "correction_ratio",
+                    "uplift_ratio"
+                  ],
+                  "cmp": ">=",
+                  "cut": 1.05
+                },
+                {
+                  "op": "sum",
+                  "fields": [
+                    "correction_ratio",
+                    "uplift_ratio"
+                  ],
+                  "cmp": "<=",
+                  "cut": 3.0
+                }
+              ],
+              "expression": "(correction_ratio + uplift_ratio) >= 1.05 AND (correction_ratio + uplift_ratio) <= 3.0"
+            },
+            "observations": [
+              {
+                "w0_abs": 0.001,
+                "np_prefactor": 1.7,
+                "np_exponent": 0.2,
+                "uplift_ratio": 1.05,
+                "correction_ratio": 0.55,
+                "uplift_power": 3.0,
+                "correction_power": 4.5,
+                "reduced_ds": 1
+              },
+              {
+                "w0_abs": 0.0003,
+                "np_prefactor": 0.85,
+                "np_exponent": 0.14,
+                "uplift_ratio": 3.0,
+                "correction_ratio": -0.55,
+                "uplift_power": 3.0,
+                "correction_power": 4.5,
+                "reduced_ds": 1
+              },
+              {
+                "w0_abs": 0.0003,
+                "np_prefactor": 1.0,
+                "np_exponent": 0.14,
+                "uplift_ratio": 0.7,
+                "correction_ratio": 0.55,
+                "uplift_power": 3.0,
+                "correction_power": 4.5,
+                "reduced_ds": 1
+              },
+              {
+                "w0_abs": 0.0003,
+                "np_prefactor": 1.7,
+                "np_exponent": 0.2,
+                "uplift_ratio": 3.0,
+                "correction_ratio": -0.55,
+                "uplift_power": 3.0,
+                "correction_power": 4.5,
+                "reduced_ds": 1
+              },
+              {
+                "w0_abs": 1e-05,
+                "np_prefactor": 1.7,
+                "np_exponent": 0.06,
+                "uplift_ratio": 1.05,
+                "correction_ratio": 0.0,
+                "uplift_power": 3.0,
+                "correction_power": 4.5,
+                "reduced_ds": 1
+              },
+              {
+                "w0_abs": 1e-05,
+                "np_prefactor": 1.0,
+                "np_exponent": 0.2,
+                "uplift_ratio": 0.7,
+                "correction_ratio": 0.55,
+                "uplift_power": 3.0,
+                "correction_power": 4.5,
+                "reduced_ds": 1
+              },
+              {
+                "w0_abs": 0.0001,
+                "np_prefactor": 1.7,
+                "np_exponent": 0.2,
+                "uplift_ratio": 7.0,
+                "correction_ratio": -0.55,
+                "uplift_power": 3.0,
+                "correction_power": 4.5,
+                "reduced_ds": 0
+              },
+              {
+                "w0_abs": 0.0001,
+                "np_prefactor": 0.6,
+                "np_exponent": 0.2,
+                "uplift_ratio": 7.0,
+                "correction_ratio": -0.55,
+                "uplift_power": 3.0,
+                "correction_power": 4.5,
+                "reduced_ds": 0
+              },
+              {
+                "w0_abs": 0.0003,
+                "np_prefactor": 1.7,
+                "np_exponent": 0.2,
+                "uplift_ratio": 7.0,
+                "correction_ratio": -0.55,
+                "uplift_power": 3.0,
+                "correction_power": 4.5,
+                "reduced_ds": 0
+              },
+              {
+                "w0_abs": 1e-05,
+                "np_prefactor": 0.85,
+                "np_exponent": 0.09,
+                "uplift_ratio": 7.0,
+                "correction_ratio": 0.55,
+                "uplift_power": 3.0,
+                "correction_power": 4.5,
+                "reduced_ds": 0
+              },
+              {
+                "w0_abs": 0.0001,
+                "np_prefactor": 0.6,
+                "np_exponent": 0.09,
+                "uplift_ratio": 0.0,
+                "correction_ratio": -0.55,
+                "uplift_power": 3.0,
+                "correction_power": 4.5,
+                "reduced_ds": 0
+              },
+              {
+                "w0_abs": 0.001,
+                "np_prefactor": 1.7,
+                "np_exponent": 0.2,
+                "uplift_ratio": 0.7,
+                "correction_ratio": -0.55,
+                "uplift_power": 3.0,
+                "correction_power": 4.5,
+                "reduced_ds": 0
+              },
+              {
+                "w0_abs": 1e-05,
+                "np_prefactor": 0.6,
+                "np_exponent": 0.09,
+                "uplift_ratio": 3.0,
+                "correction_ratio": 0.0,
+                "uplift_power": 3.0,
+                "correction_power": 4.5,
+                "reduced_ds": 0
+              },
+              {
+                "w0_abs": 0.0003,
+                "np_prefactor": 0.85,
+                "np_exponent": 0.14,
+                "uplift_ratio": 3.0,
+                "correction_ratio": 0.0,
+                "uplift_power": 3.0,
+                "correction_power": 4.5,
+                "reduced_ds": 0
+              },
+              {
+                "w0_abs": 0.0001,
+                "np_prefactor": 1.0,
+                "np_exponent": 0.2,
+                "uplift_ratio": 3.0,
+                "correction_ratio": 0.0,
+                "uplift_power": 3.0,
+                "correction_power": 4.5,
+                "reduced_ds": 0
+              },
+              {
+                "w0_abs": 0.0001,
+                "np_prefactor": 1.3,
+                "np_exponent": 0.14,
+                "uplift_ratio": 3.0,
+                "correction_ratio": 0.0,
+                "uplift_power": 3.0,
+                "correction_power": 4.5,
+                "reduced_ds": 0
+              },
+              {
+                "w0_abs": 0.001,
+                "np_prefactor": 1.7,
+                "np_exponent": 0.2,
+                "uplift_ratio": 3.0,
+                "correction_ratio": 0.0,
+                "uplift_power": 3.0,
+                "correction_power": 4.5,
+                "reduced_ds": 0
+              }
+            ],
+            "available_training_rows": 96,
+            "training_performance": {
+              "rows": 96,
+              "counts": {
+                "true_positive": 38,
+                "true_negative": 53,
+                "false_positive": 5
+              },
+              "balanced_accuracy": 0.9568965517241379,
+              "counterexamples": []
+            }
+          },
+          "invalid_proposals": []
+        }
+      ],
+      "prospective": {
+        "rows": 48,
+        "counts": {
+          "true_positive": 23,
+          "false_positive": 1,
+          "true_negative": 24
+        },
+        "balanced_accuracy": 0.98,
+        "counterexamples": [
+          {
+            "record_id": "kklt_one_modulus-7d78dcada76876e4a861",
+            "shape_block": "3/17000",
+            "w0_abs": 0.0003,
+            "np_prefactor": 1.7,
+            "np_exponent": 0.2,
+            "uplift_ratio": 3.0,
+            "correction_ratio": 0.0,
+            "uplift_power": 3.0,
+            "correction_power": 4.5,
+            "reduced_ds": 0,
+            "assay_status": "no_qualifying_well_in_window"
+          }
+        ]
+      },
+      "checked_ids": [
+        "kklt_one_modulus-5d2ed8dbd0f21b8fa354",
+        "kklt_one_modulus-7c4c8ec51781c334ccdf",
+        "kklt_one_modulus-957dae3f57f0379ad2cd",
+        "kklt_one_modulus-3ab29b7f84ed80069c30",
+        "kklt_one_modulus-2f51ad7de8e059f401d5",
+        "kklt_one_modulus-3c1f58d575529769da85",
+        "kklt_one_modulus-f2a0ae11913ac82f8758",
+        "kklt_one_modulus-0c2f7899c154456d36ce",
+        "kklt_one_modulus-57b4d34f9fa7941321e3",
+        "kklt_one_modulus-10d487ccebfc778b03c1",
+        "kklt_one_modulus-0754c4ddcfbfae618114",
+        "kklt_one_modulus-54fd97f65a0f2548ca3f",
+        "kklt_one_modulus-b1f79591007184f444e0",
+        "kklt_one_modulus-7d78dcada76876e4a861",
+        "kklt_one_modulus-549063692061cbbfc6b7",
+        "kklt_one_modulus-d46ec1ac2e3bae915f6c",
+        "kklt_one_modulus-7c865a244d36577e05ef",
+        "kklt_one_modulus-0a7ed6a87eecba684052",
+        "kklt_one_modulus-f46a8b38106c694088bb",
+        "kklt_one_modulus-fee9183d289ef2191107",
+        "kklt_one_modulus-0b11bd6dcbb53a3968ec",
+        "kklt_one_modulus-51db79d2eb3f7462567e",
+        "kklt_one_modulus-38741e875933eceea899",
+        "kklt_one_modulus-fb769a855cd872a0277f",
+        "kklt_one_modulus-e4366712c7f41420fd19",
+        "kklt_one_modulus-2bbb6adf77ff01f11ce5",
+        "kklt_one_modulus-bb1f832a917d3baa451c",
+        "kklt_one_modulus-ff30b16e4542cd3fb193",
+        "kklt_one_modulus-74bd057e1d308ac1865b",
+        "kklt_one_modulus-99cc05e55223f1123b8d",
+        "kklt_one_modulus-1d5f6ee5cca3df2849f1",
+        "kklt_one_modulus-230a612206a55d61af86",
+        "kklt_one_modulus-b6d79fc4060c8437e363",
+        "kklt_one_modulus-3ffa3e18ff38d4bc1e89",
+        "kklt_one_modulus-78513e43bc7f45848339",
+        "kklt_one_modulus-e3eec7fee9dd391deb6d",
+        "kklt_one_modulus-db0221300083258cdfca",
+        "kklt_one_modulus-c5107ad8e76d148099d0",
+        "kklt_one_modulus-3721f90440a632a8f7de",
+        "kklt_one_modulus-16cccd400d919b6e7c79",
+        "kklt_one_modulus-da83a343cf8a0949bb79",
+        "kklt_one_modulus-f09e8075310f6b4672f1",
+        "kklt_one_modulus-30bd6a6a278a4a0d2ca2",
+        "kklt_one_modulus-39890f25b7e48b4bd5f6",
+        "kklt_one_modulus-e3cd9d12d115779c412f",
+        "kklt_one_modulus-17f1d86de8bf439e64d0",
+        "kklt_one_modulus-9b3f2a97956f90398812",
+        "kklt_one_modulus-26aa6ce2e6c6f4b54d39"
+      ]
+    },
+    {
+      "round": 2,
+      "labeled_before": 144,
+      "rule": {
+        "conditions": [
+          {
+            "op": "sum",
+            "fields": [
+              "correction_ratio",
+              "uplift_ratio"
+            ],
+            "cmp": ">=",
+            "cut": 0.8499999999999999
+          },
+          {
+            "op": "sum",
+            "fields": [
+              "correction_ratio",
+              "uplift_ratio"
+            ],
+            "cmp": "<=",
+            "cut": 2.45
+          }
+        ],
+        "expression": "(correction_ratio + uplift_ratio) >= 0.8499999999999999 AND (correction_ratio + uplift_ratio) <= 2.45"
+      },
+      "provider": "symbolic_search",
+      "symbolic_search": {
+        "status": "evaluated",
+        "target": "reduced_ds",
+        "group": "shape_block",
+        "seed": 41,
+        "reasons": [],
+        "rule": {
+          "conditions": [
+            {
+              "op": "sum",
+              "fields": [
+                "correction_ratio",
+                "uplift_ratio"
+              ],
+              "cmp": ">=",
+              "cut": 0.8499999999999999
+            },
+            {
+              "op": "sum",
+              "fields": [
+                "correction_ratio",
+                "uplift_ratio"
+              ],
+              "cmp": "<=",
+              "cut": 2.45
+            }
+          ],
+          "expression": "(correction_ratio + uplift_ratio) >= 0.8499999999999999 AND (correction_ratio + uplift_ratio) <= 2.45"
+        },
+        "baseline_rule": {
+          "conditions": [
+            {
+              "op": "value",
+              "fields": [
+                "w0_abs"
+              ],
+              "cmp": "<=",
+              "cut": 0.00065
+            }
+          ],
+          "expression": "w0_abs <= 0.00065"
+        },
+        "statement": "In independent groups of this cohort, the condition (correction_ratio + uplift_ratio) >= 0.8499999999999999 AND (correction_ratio + uplift_ratio) <= 2.45 predicts enrichment of reduced_ds = 1.",
+        "dominant_variables": [
+          "correction_ratio",
+          "uplift_ratio"
+        ],
+        "excluded_features": {
+          "uplift_power": "Constant in training",
+          "correction_power": "Constant in training"
+        },
+        "heldout": {
+          "rows": 52,
+          "candidate_evaluable_rows": 52,
+          "baseline_evaluable_rows": 52,
+          "paired_rows": 52,
+          "paired_groups": 6,
+          "estimand": "Complete paired records, weighted equally per group, then equally per endpoint class for balanced accuracy.",
+          "paired_confusion_counts": {
+            "true_positive": 20,
+            "false_positive": 1,
+            "true_negative": 31,
+            "false_negative": 0
+          },
+          "counterexamples": [
+            {
+              "id": "kklt_one_modulus-da83a343cf8a0949bb79",
+              "group": "1/100000",
+              "values": {
+                "correction_ratio": -0.55,
+                "uplift_ratio": 1.4
+              }
+            }
+          ],
+          "balanced_accuracy": 0.9862565445026178,
+          "baseline_balanced_accuracy": 0.5,
+          "gain": 0.4862565445026178,
+          "sensitivity": 1.0,
+          "specificity": 0.9725130890052356,
+          "positive_predictive_value": 0.9593810444874274,
+          "prevalence": 0.39365079365079364,
+          "balanced_accuracy_ci95": [
+            0.9590909090909091,
+            1.0
+          ],
+          "gain_ci95": [
+            0.4590909090909091,
+            0.5
+          ],
+          "bootstrap_valid_draws": 499,
+          "bootstrap_draws": 499,
+          "interval_method": "Percentiles from resampling entire held-out groups; draws missing either class are omitted.",
+          "paired_group_randomization_p": 0.015625,
+          "randomization_draws": 64,
+          "randomization_exact": true,
+          "null_hypothesis": "Exchanging the two frozen predictors within any held-out group leaves the joint prediction distribution unchanged."
+        },
+        "counts": {
+          "input": 144,
+          "unlabeled": 0,
+          "invalid_label": 0,
+          "missing_group": 0,
+          "eligible": 144,
+          "positives": 61,
+          "negatives": 83,
+          "groups": 16
+        },
+        "cohort": {
+          "source": [
+            "https://arxiv.org/abs/hep-th/0301240"
+          ],
+          "evidence_tier": [
+            "reduced_eft"
+          ],
+          "model": [
+            "kklt_one_modulus"
+          ]
+        },
+        "split": {
+          "train_groups": [
+            "1/13000",
+            "1/130000",
+            "1/1700",
+            "1/17000",
+            "1/170000",
+            "1/600",
+            "1/6000",
+            "1/60000",
+            "1/85000",
+            "3/10000"
+          ],
+          "heldout_groups": [
+            "1/10000",
+            "1/100000",
+            "1/2000",
+            "1/8500",
+            "3/17000",
+            "3/8500"
+          ],
+          "train_rows": 92,
+          "heldout_rows": 52
+        },
+        "training": {
+          "candidate_rules_scored": 1267,
+          "interaction_shortlist": [
+            "correction_ratio",
+            "uplift_ratio",
+            "np_exponent",
+            "w0_abs",
+            "np_prefactor"
+          ],
+          "permitted_additive_groups": [
+            [
+              "uplift_ratio",
+              "correction_ratio"
+            ]
+          ],
+          "univariate_balanced_accuracy": {
+            "w0_abs": 0.5595736613030864,
+            "np_prefactor": 0.5411609115338962,
+            "np_exponent": 0.5664134628066475,
+            "uplift_ratio": 0.668060661764706,
+            "correction_ratio": 0.673036674030599
+          },
+          "selected_variable_ablation_within_search_library": {
+            "correction_ratio": {
+              "best_training_score_without": 0.8123621323529415,
+              "selected_minus_alternative": 0.11803737470324438
+            },
+            "uplift_ratio": {
+              "best_training_score_without": 0.673036674030599,
+              "selected_minus_alternative": 0.25736283302558693
+            }
+          },
+          "selected_balanced_accuracy": 0.9303995070561859,
+          "baseline_balanced_accuracy": 0.5595736613030864
+        },
+        "baseline": {
+          "requested": [
+            "w0_abs"
+          ],
+          "available": [
+            "w0_abs"
+          ],
+          "full_coverage": true,
+          "training_policy": "Search one cut or two-cut conjunctions on training quantiles. Small |W0| uses <=; LCS depth uses >=. A constant predictor is also eligible."
+        },
+        "falsification": "Measure reduced_ds on a new cohort with the same endpoint and conventions. A balanced accuracy at or below 0.5 contradicts directional enrichment.",
+        "supports_gain_over_requested_baseline": true
+      },
+      "model_proposals": [
+        {
+          "model": "gemma3:4b",
+          "rule": {
+            "conditions": [
+              {
+                "op": "sum",
+                "fields": [
+                  "correction_ratio",
+                  "uplift_ratio"
+                ],
+                "cmp": ">=",
+                "cut": 0.5
+              },
+              {
+                "op": "sum",
+                "fields": [
+                  "correction_ratio",
+                  "uplift_ratio"
+                ],
+                "cmp": "<=",
+                "cut": 2.0
+              },
+              {
+                "op": "sum",
+                "fields": [
+                  "correction_ratio",
+                  "uplift_ratio"
+                ],
+                "cmp": ">=",
+                "cut": 0.0
+              }
+            ],
+            "expression": "(correction_ratio + uplift_ratio) >= 0.5 AND (correction_ratio + uplift_ratio) <= 2 AND (correction_ratio + uplift_ratio) >= 0"
+          },
+          "observations_shown": {
+            "current_rule": {
+              "conditions": [
+                {
+                  "op": "sum",
+                  "fields": [
+                    "correction_ratio",
+                    "uplift_ratio"
+                  ],
+                  "cmp": ">=",
+                  "cut": 1.0
+                },
+                {
+                  "op": "sum",
+                  "fields": [
+                    "correction_ratio",
+                    "uplift_ratio"
+                  ],
+                  "cmp": "<=",
+                  "cut": 3.0
+                },
+                {
+                  "op": "sum",
+                  "fields": [
+                    "correction_ratio",
+                    "uplift_ratio"
+                  ],
+                  "cmp": ">=",
+                  "cut": 0.0
+                }
+              ],
+              "expression": "(correction_ratio + uplift_ratio) >= 1 AND (correction_ratio + uplift_ratio) <= 3 AND (correction_ratio + uplift_ratio) >= 0"
+            },
+            "observations": [
+              {
+                "w0_abs": 0.0001,
+                "np_prefactor": 1.0,
+                "np_exponent": 0.09,
+                "uplift_ratio": 1.4,
+                "correction_ratio": 0.55,
+                "uplift_power": 3.0,
+                "correction_power": 4.5,
+                "reduced_ds": 1
+              },
+              {
+                "w0_abs": 1e-05,
+                "np_prefactor": 1.7,
+                "np_exponent": 0.14,
+                "uplift_ratio": 1.4,
+                "correction_ratio": 0.55,
+                "uplift_power": 3.0,
+                "correction_power": 4.5,
+                "reduced_ds": 1
+              },
+              {
+                "w0_abs": 0.0003,
+                "np_prefactor": 1.7,
+                "np_exponent": 0.06,
+                "uplift_ratio": 0.7,
+                "correction_ratio": 0.55,
+                "uplift_power": 3.0,
+                "correction_power": 4.5,
+                "reduced_ds": 1
+              },
+              {
+                "w0_abs": 0.0003,
+                "np_prefactor": 0.85,
+                "np_exponent": 0.14,
+                "uplift_ratio": 3.0,
+                "correction_ratio": -0.55,
+                "uplift_power": 3.0,
+                "correction_power": 4.5,
+                "reduced_ds": 1
+              },
+              {
+                "w0_abs": 0.001,
+                "np_prefactor": 0.6,
+                "np_exponent": 0.2,
+                "uplift_ratio": 1.05,
+                "correction_ratio": 0.0,
+                "uplift_power": 3.0,
+                "correction_power": 4.5,
+                "reduced_ds": 1
+              },
+              {
+                "w0_abs": 1e-05,
+                "np_prefactor": 0.6,
+                "np_exponent": 0.14,
+                "uplift_ratio": 0.7,
+                "correction_ratio": 0.55,
+                "uplift_power": 3.0,
+                "correction_power": 4.5,
+                "reduced_ds": 1
+              },
+              {
+                "w0_abs": 0.0001,
+                "np_prefactor": 1.0,
+                "np_exponent": 0.14,
+                "uplift_ratio": 0.0,
+                "correction_ratio": -0.55,
+                "uplift_power": 3.0,
+                "correction_power": 4.5,
+                "reduced_ds": 0
+              },
+              {
+                "w0_abs": 0.0001,
+                "np_prefactor": 1.3,
+                "np_exponent": 0.2,
+                "uplift_ratio": 7.0,
+                "correction_ratio": -0.55,
+                "uplift_power": 3.0,
+                "correction_power": 4.5,
+                "reduced_ds": 0
+              },
+              {
+                "w0_abs": 0.0001,
+                "np_prefactor": 1.3,
+                "np_exponent": 0.06,
+                "uplift_ratio": 0.0,
+                "correction_ratio": 0.55,
+                "uplift_power": 3.0,
+                "correction_power": 4.5,
+                "reduced_ds": 0
+              },
+              {
+                "w0_abs": 1e-05,
+                "np_prefactor": 1.3,
+                "np_exponent": 0.06,
+                "uplift_ratio": 7.0,
+                "correction_ratio": 0.55,
+                "uplift_power": 3.0,
+                "correction_power": 4.5,
+                "reduced_ds": 0
+              },
+              {
+                "w0_abs": 0.001,
+                "np_prefactor": 0.6,
+                "np_exponent": 0.06,
+                "uplift_ratio": 0.7,
+                "correction_ratio": -0.55,
+                "uplift_power": 3.0,
+                "correction_power": 4.5,
+                "reduced_ds": 0
+              },
+              {
+                "w0_abs": 1e-05,
+                "np_prefactor": 0.6,
+                "np_exponent": 0.14,
+                "uplift_ratio": 3.0,
+                "correction_ratio": 0.55,
+                "uplift_power": 3.0,
+                "correction_power": 4.5,
+                "reduced_ds": 0
+              },
+              {
+                "w0_abs": 0.0003,
+                "np_prefactor": 1.7,
+                "np_exponent": 0.2,
+                "uplift_ratio": 3.0,
+                "correction_ratio": 0.0,
+                "uplift_power": 3.0,
+                "correction_power": 4.5,
+                "reduced_ds": 0
+              },
+              {
+                "w0_abs": 0.0001,
+                "np_prefactor": 1.0,
+                "np_exponent": 0.2,
+                "uplift_ratio": 3.0,
+                "correction_ratio": 0.0,
+                "uplift_power": 3.0,
+                "correction_power": 4.5,
+                "reduced_ds": 0
+              },
+              {
+                "w0_abs": 0.0003,
+                "np_prefactor": 0.85,
+                "np_exponent": 0.14,
+                "uplift_ratio": 3.0,
+                "correction_ratio": 0.0,
+                "uplift_power": 3.0,
+                "correction_power": 4.5,
+                "reduced_ds": 0
+              },
+              {
+                "w0_abs": 0.0001,
+                "np_prefactor": 1.3,
+                "np_exponent": 0.14,
+                "uplift_ratio": 3.0,
+                "correction_ratio": 0.0,
+                "uplift_power": 3.0,
+                "correction_power": 4.5,
+                "reduced_ds": 0
+              },
+              {
+                "w0_abs": 1e-05,
+                "np_prefactor": 0.6,
+                "np_exponent": 0.09,
+                "uplift_ratio": 3.0,
+                "correction_ratio": 0.0,
+                "uplift_power": 3.0,
+                "correction_power": 4.5,
+                "reduced_ds": 0
+              },
+              {
+                "w0_abs": 0.001,
+                "np_prefactor": 1.7,
+                "np_exponent": 0.2,
+                "uplift_ratio": 3.0,
+                "correction_ratio": 0.0,
+                "uplift_power": 3.0,
+                "correction_power": 4.5,
+                "reduced_ds": 0
+              }
+            ],
+            "available_training_rows": 144,
+            "training_performance": {
+              "rows": 144,
+              "counts": {
+                "true_positive": 61,
+                "true_negative": 77,
+                "false_positive": 6
+              },
+              "balanced_accuracy": 0.963855421686747,
+              "counterexamples": []
+            }
+          },
+          "invalid_proposals": []
+        }
+      ],
+      "prospective": {
+        "rows": 48,
+        "counts": {
+          "false_positive": 6,
+          "true_positive": 18,
+          "true_negative": 24
+        },
+        "balanced_accuracy": 0.9,
+        "counterexamples": [
+          {
+            "record_id": "kklt_one_modulus-80d8c20cab5abca3a282",
+            "shape_block": "3/17000",
+            "w0_abs": 0.0003,
+            "np_prefactor": 1.7,
+            "np_exponent": 0.14,
+            "uplift_ratio": 1.4,
+            "correction_ratio": -0.55,
+            "uplift_power": 3.0,
+            "correction_power": 4.5,
+            "reduced_ds": 0,
+            "assay_status": "no_qualifying_well_in_window"
+          },
+          {
+            "record_id": "kklt_one_modulus-d878b5797488baf8820b",
+            "shape_block": "1/17000",
+            "w0_abs": 0.0001,
+            "np_prefactor": 1.7,
+            "np_exponent": 0.09,
+            "uplift_ratio": 1.4,
+            "correction_ratio": -0.55,
+            "uplift_power": 3.0,
+            "correction_power": 4.5,
+            "reduced_ds": 0,
+            "assay_status": "no_qualifying_well_in_window"
+          },
+          {
+            "record_id": "kklt_one_modulus-435a84cc9c811182b7c2",
+            "shape_block": "1/85000",
+            "w0_abs": 1e-05,
+            "np_prefactor": 0.85,
+            "np_exponent": 0.06,
+            "uplift_ratio": 1.4,
+            "correction_ratio": -0.55,
+            "uplift_power": 3.0,
+            "correction_power": 4.5,
+            "reduced_ds": 0,
+            "assay_status": "no_qualifying_well_in_window"
+          },
+          {
+            "record_id": "kklt_one_modulus-099ef733232f32e6ca36",
+            "shape_block": "1/130000",
+            "w0_abs": 1e-05,
+            "np_prefactor": 1.3,
+            "np_exponent": 0.09,
+            "uplift_ratio": 1.4,
+            "correction_ratio": -0.55,
+            "uplift_power": 3.0,
+            "correction_power": 4.5,
+            "reduced_ds": 0,
+            "assay_status": "no_qualifying_well_in_window"
+          },
+          {
+            "record_id": "kklt_one_modulus-a321a505c60e56b1103d",
+            "shape_block": "1/1700",
+            "w0_abs": 0.001,
+            "np_prefactor": 1.7,
+            "np_exponent": 0.14,
+            "uplift_ratio": 1.4,
+            "correction_ratio": -0.55,
+            "uplift_power": 3.0,
+            "correction_power": 4.5,
+            "reduced_ds": 0,
+            "assay_status": "no_qualifying_well_in_window"
+          },
+          {
+            "record_id": "kklt_one_modulus-d82a1cb1d00165da72db",
+            "shape_block": "1/10000",
+            "w0_abs": 0.0001,
+            "np_prefactor": 1.0,
+            "np_exponent": 0.2,
+            "uplift_ratio": 1.4,
+            "correction_ratio": -0.55,
+            "uplift_power": 3.0,
+            "correction_power": 4.5,
+            "reduced_ds": 0,
+            "assay_status": "no_qualifying_well_in_window"
+          }
+        ]
+      },
+      "checked_ids": [
+        "kklt_one_modulus-80d8c20cab5abca3a282",
+        "kklt_one_modulus-7b43213c89bb2b39580b",
+        "kklt_one_modulus-2473dd4447a698a1b8f7",
+        "kklt_one_modulus-5fce52cbf02d494b69ca",
+        "kklt_one_modulus-0a00c315b56d62ddd56b",
+        "kklt_one_modulus-a8d318d5142a6f9d2154",
+        "kklt_one_modulus-be0791e8b25205b0a81f",
+        "kklt_one_modulus-669afa5f040b17bedec7",
+        "kklt_one_modulus-18153bfa523d1cc18db6",
+        "kklt_one_modulus-856f5bf1fa34d2b3d668",
+        "kklt_one_modulus-f23f498f779fdec9646a",
+        "kklt_one_modulus-d878b5797488baf8820b",
+        "kklt_one_modulus-f5eb4ab7630bd1aea164",
+        "kklt_one_modulus-435a84cc9c811182b7c2",
+        "kklt_one_modulus-099ef733232f32e6ca36",
+        "kklt_one_modulus-97e9e2a13b334c8676c9",
+        "kklt_one_modulus-78ba14ffeebe11360179",
+        "kklt_one_modulus-36c989e4bce53ae1cb05",
+        "kklt_one_modulus-50543c3e39242aef7167",
+        "kklt_one_modulus-a321a505c60e56b1103d",
+        "kklt_one_modulus-d82a1cb1d00165da72db",
+        "kklt_one_modulus-bc0f67c34a10683d5dff",
+        "kklt_one_modulus-71447fbb4362c071a9e4",
+        "kklt_one_modulus-78d4ec2f752bb9181665",
+        "kklt_one_modulus-9bc687e858e69e8dde08",
+        "kklt_one_modulus-566ee62d19dacd8742ed",
+        "kklt_one_modulus-70ab19c86cdfb4b49287",
+        "kklt_one_modulus-2b7608406dd7bd863f9f",
+        "kklt_one_modulus-f2ebf20fcd4e9a9d120c",
+        "kklt_one_modulus-e588dc42398127530f83",
+        "kklt_one_modulus-0d3da163e58f4a578055",
+        "kklt_one_modulus-5e3b34f1d0286ac1131c",
+        "kklt_one_modulus-354a836c070db3546d9d",
+        "kklt_one_modulus-0897ab5b5b4a27bf388f",
+        "kklt_one_modulus-fadb3cf8abf95426cbf7",
+        "kklt_one_modulus-3bd1afcb104ad6c2415c",
+        "kklt_one_modulus-23b49233c302f244ce33",
+        "kklt_one_modulus-f9e18c48199a40521a62",
+        "kklt_one_modulus-f6821800a122df05a0b2",
+        "kklt_one_modulus-e020eee80f5dbc16f2ef",
+        "kklt_one_modulus-0f04f1c7b3155fb1b969",
+        "kklt_one_modulus-987ee8d56e9fe2d0fee4",
+        "kklt_one_modulus-f9c596b5c4a157026048",
+        "kklt_one_modulus-d8631a8a4b5b600b8e89",
+        "kklt_one_modulus-f2ba8a3dc2926ca89921",
+        "kklt_one_modulus-2ed950f2401b4a65c6be",
+        "kklt_one_modulus-0dcc7cd6fc9f55a3e4a4",
+        "kklt_one_modulus-db418fa1c53d06e410f8"
+      ]
+    },
+    {
+      "round": 3,
+      "labeled_before": 192,
+      "rule": {
+        "conditions": [
+          {
+            "op": "sum",
+            "fields": [
+              "correction_ratio",
+              "uplift_ratio"
+            ],
+            "cmp": ">=",
+            "cut": 1.05
+          },
+          {
+            "op": "sum",
+            "fields": [
+              "correction_ratio",
+              "uplift_ratio"
+            ],
+            "cmp": "<=",
+            "cut": 3.0
+          }
+        ],
+        "expression": "(correction_ratio + uplift_ratio) >= 1.05 AND (correction_ratio + uplift_ratio) <= 3.0"
+      },
+      "provider": "symbolic_search",
+      "symbolic_search": {
+        "status": "evaluated",
+        "target": "reduced_ds",
+        "group": "shape_block",
+        "seed": 41,
+        "reasons": [],
+        "rule": {
+          "conditions": [
+            {
+              "op": "sum",
+              "fields": [
+                "correction_ratio",
+                "uplift_ratio"
+              ],
+              "cmp": ">=",
+              "cut": 1.05
+            },
+            {
+              "op": "sum",
+              "fields": [
+                "correction_ratio",
+                "uplift_ratio"
+              ],
+              "cmp": "<=",
+              "cut": 3.0
+            }
+          ],
+          "expression": "(correction_ratio + uplift_ratio) >= 1.05 AND (correction_ratio + uplift_ratio) <= 3.0"
+        },
+        "baseline_rule": {
+          "conditions": [
+            {
+              "op": "value",
+              "fields": [
+                "w0_abs"
+              ],
+              "cmp": "<=",
+              "cut": 0.00065
+            }
+          ],
+          "expression": "w0_abs <= 0.00065"
+        },
+        "statement": "In independent groups of this cohort, the condition (correction_ratio + uplift_ratio) >= 1.05 AND (correction_ratio + uplift_ratio) <= 3.0 predicts enrichment of reduced_ds = 1.",
+        "dominant_variables": [
+          "correction_ratio",
+          "uplift_ratio"
+        ],
+        "excluded_features": {
+          "uplift_power": "Constant in training",
+          "correction_power": "Constant in training"
+        },
+        "heldout": {
+          "rows": 71,
+          "candidate_evaluable_rows": 71,
+          "baseline_evaluable_rows": 71,
+          "paired_rows": 71,
+          "paired_groups": 6,
+          "estimand": "Complete paired records, weighted equally per group, then equally per endpoint class for balanced accuracy.",
+          "paired_confusion_counts": {
+            "true_positive": 28,
+            "false_positive": 3,
+            "true_negative": 40,
+            "false_negative": 0
+          },
+          "counterexamples": [
+            {
+              "id": "kklt_one_modulus-0beb0e86b0c8d71b107d",
+              "group": "3/8500",
+              "values": {
+                "correction_ratio": 0.0,
+                "uplift_ratio": 3.0
+              }
+            },
+            {
+              "id": "kklt_one_modulus-d6b255f18fdc8971c7fb",
+              "group": "1/10000",
+              "values": {
+                "correction_ratio": 0.0,
+                "uplift_ratio": 3.0
+              }
+            },
+            {
+              "id": "kklt_one_modulus-7d78dcada76876e4a861",
+              "group": "3/17000",
+              "values": {
+                "correction_ratio": 0.0,
+                "uplift_ratio": 3.0
+              }
+            }
+          ],
+          "balanced_accuracy": 0.9645133278072804,
+          "baseline_balanced_accuracy": 0.5,
+          "gain": 0.4645133278072804,
+          "sensitivity": 1.0,
+          "specificity": 0.9290266556145609,
+          "positive_predictive_value": 0.9003478765038412,
+          "prevalence": 0.39070374070374075,
+          "balanced_accuracy_ci95": [
+            0.9363072750169524,
+            0.9903134906657274
+          ],
+          "gain_ci95": [
+            0.43630727501695243,
+            0.4903134906657274
+          ],
+          "bootstrap_valid_draws": 499,
+          "bootstrap_draws": 499,
+          "interval_method": "Percentiles from resampling entire held-out groups; draws missing either class are omitted.",
+          "paired_group_randomization_p": 0.015625,
+          "randomization_draws": 64,
+          "randomization_exact": true,
+          "null_hypothesis": "Exchanging the two frozen predictors within any held-out group leaves the joint prediction distribution unchanged."
+        },
+        "counts": {
+          "input": 192,
+          "unlabeled": 0,
+          "invalid_label": 0,
+          "missing_group": 0,
+          "eligible": 192,
+          "positives": 79,
+          "negatives": 113,
+          "groups": 16
+        },
+        "cohort": {
+          "source": [
+            "https://arxiv.org/abs/hep-th/0301240"
+          ],
+          "evidence_tier": [
+            "reduced_eft"
+          ],
+          "model": [
+            "kklt_one_modulus"
+          ]
+        },
+        "split": {
+          "train_groups": [
+            "1/13000",
+            "1/130000",
+            "1/1700",
+            "1/17000",
+            "1/170000",
+            "1/600",
+            "1/6000",
+            "1/60000",
+            "1/85000",
+            "3/10000"
+          ],
+          "heldout_groups": [
+            "1/10000",
+            "1/100000",
+            "1/2000",
+            "1/8500",
+            "3/17000",
+            "3/8500"
+          ],
+          "train_rows": 121,
+          "heldout_rows": 71
+        },
+        "training": {
+          "candidate_rules_scored": 1251,
+          "interaction_shortlist": [
+            "correction_ratio",
+            "uplift_ratio",
+            "np_exponent",
+            "w0_abs",
+            "np_prefactor"
+          ],
+          "permitted_additive_groups": [
+            [
+              "uplift_ratio",
+              "correction_ratio"
+            ]
+          ],
+          "univariate_balanced_accuracy": {
+            "w0_abs": 0.542141424209623,
+            "np_prefactor": 0.5410126969549389,
+            "np_exponent": 0.5596586777533203,
+            "uplift_ratio": 0.6450362392076463,
+            "correction_ratio": 0.6566157003053782
+          },
+          "selected_variable_ablation_within_search_library": {
+            "correction_ratio": {
+              "best_training_score_without": 0.7889379286357032,
+              "selected_minus_alternative": 0.1899393778238272
+            },
+            "uplift_ratio": {
+              "best_training_score_without": 0.6566157003053782,
+              "selected_minus_alternative": 0.3222616061541522
+            }
+          },
+          "selected_balanced_accuracy": 0.9788773064595304,
+          "baseline_balanced_accuracy": 0.542141424209623
+        },
+        "baseline": {
+          "requested": [
+            "w0_abs"
+          ],
+          "available": [
+            "w0_abs"
+          ],
+          "full_coverage": true,
+          "training_policy": "Search one cut or two-cut conjunctions on training quantiles. Small |W0| uses <=; LCS depth uses >=. A constant predictor is also eligible."
+        },
+        "falsification": "Measure reduced_ds on a new cohort with the same endpoint and conventions. A balanced accuracy at or below 0.5 contradicts directional enrichment.",
+        "supports_gain_over_requested_baseline": true
+      },
+      "model_proposals": [
+        {
+          "model": "gemma3:4b",
+          "rule": {
+            "conditions": [
+              {
+                "op": "sum",
+                "fields": [
+                  "correction_ratio",
+                  "uplift_ratio"
+                ],
+                "cmp": ">=",
+                "cut": 1.0
+              },
+              {
+                "op": "sum",
+                "fields": [
+                  "correction_ratio",
+                  "uplift_ratio"
+                ],
+                "cmp": "<=",
+                "cut": 5.0
+              },
+              {
+                "op": "sum",
+                "fields": [
+                  "correction_ratio",
+                  "uplift_ratio"
+                ],
+                "cmp": ">=",
+                "cut": 0.0
+              }
+            ],
+            "expression": "(correction_ratio + uplift_ratio) >= 1 AND (correction_ratio + uplift_ratio) <= 5 AND (correction_ratio + uplift_ratio) >= 0"
+          },
+          "observations_shown": {
+            "current_rule": {
+              "conditions": [
+                {
+                  "op": "sum",
+                  "fields": [
+                    "correction_ratio",
+                    "uplift_ratio"
+                  ],
+                  "cmp": ">=",
+                  "cut": 0.5
+                },
+                {
+                  "op": "sum",
+                  "fields": [
+                    "correction_ratio",
+                    "uplift_ratio"
+                  ],
+                  "cmp": "<=",
+                  "cut": 2.0
+                },
+                {
+                  "op": "sum",
+                  "fields": [
+                    "correction_ratio",
+                    "uplift_ratio"
+                  ],
+                  "cmp": ">=",
+                  "cut": 0.0
+                }
+              ],
+              "expression": "(correction_ratio + uplift_ratio) >= 0.5 AND (correction_ratio + uplift_ratio) <= 2 AND (correction_ratio + uplift_ratio) >= 0"
+            },
+            "observations": [
+              {
+                "w0_abs": 0.0001,
+                "np_prefactor": 0.6,
+                "np_exponent": 0.14,
+                "uplift_ratio": 3.0,
+                "correction_ratio": -0.55,
+                "uplift_power": 3.0,
+                "correction_power": 4.5,
+                "reduced_ds": 1
+              },
+              {
+                "w0_abs": 0.001,
+                "np_prefactor": 1.7,
+                "np_exponent": 0.06,
+                "uplift_ratio": 3.0,
+                "correction_ratio": -0.55,
+                "uplift_power": 3.0,
+                "correction_power": 4.5,
+                "reduced_ds": 1
+              },
+              {
+                "w0_abs": 0.0001,
+                "np_prefactor": 1.7,
+                "np_exponent": 0.06,
+                "uplift_ratio": 3.0,
+                "correction_ratio": -0.55,
+                "uplift_power": 3.0,
+                "correction_power": 4.5,
+                "reduced_ds": 1
+              },
+              {
+                "w0_abs": 0.0003,
+                "np_prefactor": 0.6,
+                "np_exponent": 0.06,
+                "uplift_ratio": 3.0,
+                "correction_ratio": -0.55,
+                "uplift_power": 3.0,
+                "correction_power": 4.5,
+                "reduced_ds": 1
+              },
+              {
+                "w0_abs": 1e-05,
+                "np_prefactor": 0.85,
+                "np_exponent": 0.09,
+                "uplift_ratio": 3.0,
+                "correction_ratio": 0.0,
+                "uplift_power": 3.0,
+                "correction_power": 4.5,
+                "reduced_ds": 1
+              },
+              {
+                "w0_abs": 1e-05,
+                "np_prefactor": 1.0,
+                "np_exponent": 0.2,
+                "uplift_ratio": 3.0,
+                "correction_ratio": -0.55,
+                "uplift_power": 3.0,
+                "correction_power": 4.5,
+                "reduced_ds": 1
+              },
+              {
+                "w0_abs": 0.0003,
+                "np_prefactor": 1.7,
+                "np_exponent": 0.09,
+                "uplift_ratio": 1.4,
+                "correction_ratio": 0.55,
+                "uplift_power": 3.0,
+                "correction_power": 4.5,
+                "reduced_ds": 1
+              },
+              {
+                "w0_abs": 0.0003,
+                "np_prefactor": 0.6,
+                "np_exponent": 0.06,
+                "uplift_ratio": 1.05,
+                "correction_ratio": 0.0,
+                "uplift_power": 3.0,
+                "correction_power": 4.5,
+                "reduced_ds": 1
+              },
+              {
+                "w0_abs": 1e-05,
+                "np_prefactor": 0.6,
+                "np_exponent": 0.14,
+                "uplift_ratio": 0.7,
+                "correction_ratio": 0.55,
+                "uplift_power": 3.0,
+                "correction_power": 4.5,
+                "reduced_ds": 1
+              },
+              {
+                "w0_abs": 0.001,
+                "np_prefactor": 1.7,
+                "np_exponent": 0.2,
+                "uplift_ratio": 1.05,
+                "correction_ratio": 0.55,
+                "uplift_power": 3.0,
+                "correction_power": 4.5,
+                "reduced_ds": 1
+              },
+              {
+                "w0_abs": 0.0001,
+                "np_prefactor": 0.85,
+                "np_exponent": 0.2,
+                "uplift_ratio": 1.4,
+                "correction_ratio": 0.55,
+                "uplift_power": 3.0,
+                "correction_power": 4.5,
+                "reduced_ds": 1
+              },
+              {
+                "w0_abs": 0.001,
+                "np_prefactor": 0.6,
+                "np_exponent": 0.14,
+                "uplift_ratio": 1.4,
+                "correction_ratio": 0.0,
+                "uplift_power": 3.0,
+                "correction_power": 4.5,
+                "reduced_ds": 1
+              },
+              {
+                "w0_abs": 0.0001,
+                "np_prefactor": 1.3,
+                "np_exponent": 0.2,
+                "uplift_ratio": 7.0,
+                "correction_ratio": -0.55,
+                "uplift_power": 3.0,
+                "correction_power": 4.5,
+                "reduced_ds": 0
+              },
+              {
+                "w0_abs": 0.0003,
+                "np_prefactor": 1.7,
+                "np_exponent": 0.06,
+                "uplift_ratio": 7.0,
+                "correction_ratio": 0.0,
+                "uplift_power": 3.0,
+                "correction_power": 4.5,
+                "reduced_ds": 0
+              },
+              {
+                "w0_abs": 0.0001,
+                "np_prefactor": 0.6,
+                "np_exponent": 0.09,
+                "uplift_ratio": 0.0,
+                "correction_ratio": 0.0,
+                "uplift_power": 3.0,
+                "correction_power": 4.5,
+                "reduced_ds": 0
+              },
+              {
+                "w0_abs": 1e-05,
+                "np_prefactor": 1.0,
+                "np_exponent": 0.06,
+                "uplift_ratio": 7.0,
+                "correction_ratio": -0.55,
+                "uplift_power": 3.0,
+                "correction_power": 4.5,
+                "reduced_ds": 0
+              },
+              {
+                "w0_abs": 0.001,
+                "np_prefactor": 1.7,
+                "np_exponent": 0.14,
+                "uplift_ratio": 7.0,
+                "correction_ratio": -0.55,
+                "uplift_power": 3.0,
+                "correction_power": 4.5,
+                "reduced_ds": 0
+              },
+              {
+                "w0_abs": 1e-05,
+                "np_prefactor": 1.7,
+                "np_exponent": 0.06,
+                "uplift_ratio": 7.0,
+                "correction_ratio": 0.55,
+                "uplift_power": 3.0,
+                "correction_power": 4.5,
+                "reduced_ds": 0
+              },
+              {
+                "w0_abs": 0.0001,
+                "np_prefactor": 1.0,
+                "np_exponent": 0.14,
+                "uplift_ratio": 0.0,
+                "correction_ratio": 0.55,
+                "uplift_power": 3.0,
+                "correction_power": 4.5,
+                "reduced_ds": 0
+              },
+              {
+                "w0_abs": 0.0003,
+                "np_prefactor": 0.6,
+                "np_exponent": 0.2,
+                "uplift_ratio": 1.05,
+                "correction_ratio": -0.55,
+                "uplift_power": 3.0,
+                "correction_power": 4.5,
+                "reduced_ds": 0
+              },
+              {
+                "w0_abs": 0.0001,
+                "np_prefactor": 0.6,
+                "np_exponent": 0.09,
+                "uplift_ratio": 0.0,
+                "correction_ratio": 0.55,
+                "uplift_power": 3.0,
+                "correction_power": 4.5,
+                "reduced_ds": 0
+              },
+              {
+                "w0_abs": 0.0001,
+                "np_prefactor": 1.7,
+                "np_exponent": 0.09,
+                "uplift_ratio": 0.0,
+                "correction_ratio": 0.55,
+                "uplift_power": 3.0,
+                "correction_power": 4.5,
+                "reduced_ds": 0
+              },
+              {
+                "w0_abs": 0.0001,
+                "np_prefactor": 1.0,
+                "np_exponent": 0.2,
+                "uplift_ratio": 1.4,
+                "correction_ratio": -0.55,
+                "uplift_power": 3.0,
+                "correction_power": 4.5,
+                "reduced_ds": 0
+              },
+              {
+                "w0_abs": 0.001,
+                "np_prefactor": 1.7,
+                "np_exponent": 0.2,
+                "uplift_ratio": 0.0,
+                "correction_ratio": 0.55,
+                "uplift_power": 3.0,
+                "correction_power": 4.5,
+                "reduced_ds": 0
+              }
+            ],
+            "available_training_rows": 192,
+            "training_performance": {
+              "rows": 192,
+              "counts": {
+                "false_negative": 15,
+                "true_positive": 64,
+                "true_negative": 71,
+                "false_positive": 42
+              },
+              "balanced_accuracy": 0.7192225831746387,
+              "counterexamples": []
+            }
+          },
+          "invalid_proposals": []
+        }
+      ]
+    }
+  ],
+  "final_rule": {
+    "conditions": [
+      {
+        "op": "sum",
+        "fields": [
+          "correction_ratio",
+          "uplift_ratio"
+        ],
+        "cmp": ">=",
+        "cut": 1.05
+      },
+      {
+        "op": "sum",
+        "fields": [
+          "correction_ratio",
+          "uplift_ratio"
+        ],
+        "cmp": "<=",
+        "cut": 3.0
+      }
+    ],
+    "expression": "(correction_ratio + uplift_ratio) >= 1.05 AND (correction_ratio + uplift_ratio) <= 3.0"
+  },
+  "audit": {
+    "blocks": [
+      "3/13000",
+      "1/1300",
+      "1/1000",
+      "1/850"
+    ],
+    "rule": {
+      "rows": 72,
+      "counts": {
+        "true_negative": 44,
+        "true_positive": 23,
+        "false_positive": 5
+      },
+      "balanced_accuracy": 0.9489795918367347,
+      "counterexamples": [
+        {
+          "record_id": "kklt_one_modulus-86cc37349847a268a285",
+          "shape_block": "3/13000",
+          "w0_abs": 0.0003,
+          "np_prefactor": 1.3,
+          "np_exponent": 0.09,
+          "uplift_ratio": 3.0,
+          "correction_ratio": 0.0,
+          "uplift_power": 3.0,
+          "correction_power": 4.5,
+          "reduced_ds": 0,
+          "assay_status": "no_qualifying_well_in_window"
+        },
+        {
+          "record_id": "kklt_one_modulus-b65232e3a5268f119cf1",
+          "shape_block": "1/1300",
+          "w0_abs": 0.001,
+          "np_prefactor": 1.3,
+          "np_exponent": 0.09,
+          "uplift_ratio": 3.0,
+          "correction_ratio": 0.0,
+          "uplift_power": 3.0,
+          "correction_power": 4.5,
+          "reduced_ds": 0,
+          "assay_status": "no_qualifying_well_in_window"
+        },
+        {
+          "record_id": "kklt_one_modulus-a7325a2dfb61384ed202",
+          "shape_block": "1/1000",
+          "w0_abs": 0.001,
+          "np_prefactor": 1.0,
+          "np_exponent": 0.06,
+          "uplift_ratio": 3.0,
+          "correction_ratio": 0.0,
+          "uplift_power": 3.0,
+          "correction_power": 4.5,
+          "reduced_ds": 0,
+          "assay_status": "no_qualifying_well_in_window"
+        },
+        {
+          "record_id": "kklt_one_modulus-9a401f7a098c615423fe",
+          "shape_block": "1/850",
+          "w0_abs": 0.001,
+          "np_prefactor": 0.85,
+          "np_exponent": 0.09,
+          "uplift_ratio": 3.0,
+          "correction_ratio": -0.55,
+          "uplift_power": 3.0,
+          "correction_power": 4.5,
+          "reduced_ds": 0,
+          "assay_status": "no_qualifying_well_in_window"
+        },
+        {
+          "record_id": "kklt_one_modulus-51bd3e65d509bc4fe26e",
+          "shape_block": "1/850",
+          "w0_abs": 0.001,
+          "np_prefactor": 0.85,
+          "np_exponent": 0.09,
+          "uplift_ratio": 3.0,
+          "correction_ratio": 0.0,
+          "uplift_power": 3.0,
+          "correction_power": 4.5,
+          "reduced_ds": 0,
+          "assay_status": "no_qualifying_well_in_window"
+        }
+      ]
+    },
+    "baseline": {
+      "rows": 72,
+      "counts": {
+        "false_positive": 12,
+        "true_positive": 6,
+        "true_negative": 37,
+        "false_negative": 17
+      },
+      "balanced_accuracy": 0.5079858030168589,
+      "counterexamples": [
+        {
+          "record_id": "kklt_one_modulus-0688d795a13d1efe6e53",
+          "shape_block": "3/13000",
+          "w0_abs": 0.0003,
+          "np_prefactor": 1.3,
+          "np_exponent": 0.06,
+          "uplift_ratio": 0.0,
+          "correction_ratio": -0.55,
+          "uplift_power": 3.0,
+          "correction_power": 4.5,
+          "reduced_ds": 0,
+          "assay_status": "no_qualifying_well_in_window"
+        },
+        {
+          "record_id": "kklt_one_modulus-c75d2242f445b41f8936",
+          "shape_block": "3/13000",
+          "w0_abs": 0.0003,
+          "np_prefactor": 1.3,
+          "np_exponent": 0.09,
+          "uplift_ratio": 0.0,
+          "correction_ratio": 0.0,
+          "uplift_power": 3.0,
+          "correction_power": 4.5,
+          "reduced_ds": 0,
+          "assay_status": "no_qualifying_well_in_window"
+        },
+        {
+          "record_id": "kklt_one_modulus-e8eb116ebc6a77ece983",
+          "shape_block": "3/13000",
+          "w0_abs": 0.0003,
+          "np_prefactor": 1.3,
+          "np_exponent": 0.14,
+          "uplift_ratio": 0.0,
+          "correction_ratio": 0.55,
+          "uplift_power": 3.0,
+          "correction_power": 4.5,
+          "reduced_ds": 0,
+          "assay_status": "no_qualifying_well_in_window"
+        },
+        {
+          "record_id": "kklt_one_modulus-3809b9165fe0f7e250e9",
+          "shape_block": "3/13000",
+          "w0_abs": 0.0003,
+          "np_prefactor": 1.3,
+          "np_exponent": 0.14,
+          "uplift_ratio": 0.7,
+          "correction_ratio": -0.55,
+          "uplift_power": 3.0,
+          "correction_power": 4.5,
+          "reduced_ds": 0,
+          "assay_status": "no_qualifying_well_in_window"
+        },
+        {
+          "record_id": "kklt_one_modulus-e59acbe0f5b1cd686842",
+          "shape_block": "3/13000",
+          "w0_abs": 0.0003,
+          "np_prefactor": 1.3,
+          "np_exponent": 0.14,
+          "uplift_ratio": 0.7,
+          "correction_ratio": 0.0,
+          "uplift_power": 3.0,
+          "correction_power": 4.5,
+          "reduced_ds": 0,
+          "assay_status": "no_qualifying_well_in_window"
+        },
+        {
+          "record_id": "kklt_one_modulus-a541d8d196ffa3f5a3a0",
+          "shape_block": "3/13000",
+          "w0_abs": 0.0003,
+          "np_prefactor": 1.3,
+          "np_exponent": 0.14,
+          "uplift_ratio": 1.05,
+          "correction_ratio": -0.55,
+          "uplift_power": 3.0,
+          "correction_power": 4.5,
+          "reduced_ds": 0,
+          "assay_status": "no_qualifying_well_in_window"
+        },
+        {
+          "record_id": "kklt_one_modulus-7432b4ab1e0a525faf22",
+          "shape_block": "3/13000",
+          "w0_abs": 0.0003,
+          "np_prefactor": 1.3,
+          "np_exponent": 0.06,
+          "uplift_ratio": 1.4,
+          "correction_ratio": -0.55,
+          "uplift_power": 3.0,
+          "correction_power": 4.5,
+          "reduced_ds": 0,
+          "assay_status": "no_qualifying_well_in_window"
+        },
+        {
+          "record_id": "kklt_one_modulus-86cc37349847a268a285",
+          "shape_block": "3/13000",
+          "w0_abs": 0.0003,
+          "np_prefactor": 1.3,
+          "np_exponent": 0.09,
+          "uplift_ratio": 3.0,
+          "correction_ratio": 0.0,
+          "uplift_power": 3.0,
+          "correction_power": 4.5,
+          "reduced_ds": 0,
+          "assay_status": "no_qualifying_well_in_window"
+        },
+        {
+          "record_id": "kklt_one_modulus-65e42373b15f6fcb8ffb",
+          "shape_block": "3/13000",
+          "w0_abs": 0.0003,
+          "np_prefactor": 1.3,
+          "np_exponent": 0.2,
+          "uplift_ratio": 3.0,
+          "correction_ratio": 0.55,
+          "uplift_power": 3.0,
+          "correction_power": 4.5,
+          "reduced_ds": 0,
+          "assay_status": "no_qualifying_well_in_window"
+        },
+        {
+          "record_id": "kklt_one_modulus-efb1824bfe366e425d49",
+          "shape_block": "3/13000",
+          "w0_abs": 0.0003,
+          "np_prefactor": 1.3,
+          "np_exponent": 0.06,
+          "uplift_ratio": 7.0,
+          "correction_ratio": -0.55,
+          "uplift_power": 3.0,
+          "correction_power": 4.5,
+          "reduced_ds": 0,
+          "assay_status": "no_qualifying_well_in_window"
+        },
+        {
+          "record_id": "kklt_one_modulus-8b9aa61e3cf9b4683dfc",
+          "shape_block": "3/13000",
+          "w0_abs": 0.0003,
+          "np_prefactor": 1.3,
+          "np_exponent": 0.14,
+          "uplift_ratio": 7.0,
+          "correction_ratio": 0.0,
+          "uplift_power": 3.0,
+          "correction_power": 4.5,
+          "reduced_ds": 0,
+          "assay_status": "no_qualifying_well_in_window"
+        },
+        {
+          "record_id": "kklt_one_modulus-78fa3dfb5846830faf5b",
+          "shape_block": "3/13000",
+          "w0_abs": 0.0003,
+          "np_prefactor": 1.3,
+          "np_exponent": 0.09,
+          "uplift_ratio": 7.0,
+          "correction_ratio": 0.55,
+          "uplift_power": 3.0,
+          "correction_power": 4.5,
+          "reduced_ds": 0,
+          "assay_status": "no_qualifying_well_in_window"
+        },
+        {
+          "record_id": "kklt_one_modulus-d0cd11c448b3298c5754",
+          "shape_block": "1/1300",
+          "w0_abs": 0.001,
+          "np_prefactor": 1.3,
+          "np_exponent": 0.09,
+          "uplift_ratio": 0.7,
+          "correction_ratio": 0.55,
+          "uplift_power": 3.0,
+          "correction_power": 4.5,
+          "reduced_ds": 1,
+          "assay_status": "positive_well_with_barrier"
+        },
+        {
+          "record_id": "kklt_one_modulus-f7b23a861d012231b44a",
+          "shape_block": "1/1300",
+          "w0_abs": 0.001,
+          "np_prefactor": 1.3,
+          "np_exponent": 0.06,
+          "uplift_ratio": 1.05,
+          "correction_ratio": 0.0,
+          "uplift_power": 3.0,
+          "correction_power": 4.5,
+          "reduced_ds": 1,
+          "assay_status": "positive_well_with_barrier"
+        },
+        {
+          "record_id": "kklt_one_modulus-574624d76e2dbff0e7bd",
+          "shape_block": "1/1300",
+          "w0_abs": 0.001,
+          "np_prefactor": 1.3,
+          "np_exponent": 0.09,
+          "uplift_ratio": 1.05,
+          "correction_ratio": 0.55,
+          "uplift_power": 3.0,
+          "correction_power": 4.5,
+          "reduced_ds": 1,
+          "assay_status": "positive_well_with_barrier"
+        },
+        {
+          "record_id": "kklt_one_modulus-e4990da943d8449b9324",
+          "shape_block": "1/1300",
+          "w0_abs": 0.001,
+          "np_prefactor": 1.3,
+          "np_exponent": 0.09,
+          "uplift_ratio": 1.4,
+          "correction_ratio": 0.0,
+          "uplift_power": 3.0,
+          "correction_power": 4.5,
+          "reduced_ds": 1,
+          "assay_status": "positive_well_with_barrier"
+        }
+      ]
+    },
+    "reference_energy_baseline": {
+      "rows": 72,
+      "counts": {
+        "true_negative": 28,
+        "true_positive": 23,
+        "false_positive": 21
+      },
+      "balanced_accuracy": 0.7857142857142857,
+      "counterexamples": [
+        {
+          "record_id": "kklt_one_modulus-86cc37349847a268a285",
+          "shape_block": "3/13000",
+          "w0_abs": 0.0003,
+          "np_prefactor": 1.3,
+          "np_exponent": 0.09,
+          "uplift_ratio": 3.0,
+          "correction_ratio": 0.0,
+          "uplift_power": 3.0,
+          "correction_power": 4.5,
+          "reduced_ds": 0,
+          "assay_status": "no_qualifying_well_in_window"
+        },
+        {
+          "record_id": "kklt_one_modulus-65e42373b15f6fcb8ffb",
+          "shape_block": "3/13000",
+          "w0_abs": 0.0003,
+          "np_prefactor": 1.3,
+          "np_exponent": 0.2,
+          "uplift_ratio": 3.0,
+          "correction_ratio": 0.55,
+          "uplift_power": 3.0,
+          "correction_power": 4.5,
+          "reduced_ds": 0,
+          "assay_status": "no_qualifying_well_in_window"
+        },
+        {
+          "record_id": "kklt_one_modulus-efb1824bfe366e425d49",
+          "shape_block": "3/13000",
+          "w0_abs": 0.0003,
+          "np_prefactor": 1.3,
+          "np_exponent": 0.06,
+          "uplift_ratio": 7.0,
+          "correction_ratio": -0.55,
+          "uplift_power": 3.0,
+          "correction_power": 4.5,
+          "reduced_ds": 0,
+          "assay_status": "no_qualifying_well_in_window"
+        },
+        {
+          "record_id": "kklt_one_modulus-8b9aa61e3cf9b4683dfc",
+          "shape_block": "3/13000",
+          "w0_abs": 0.0003,
+          "np_prefactor": 1.3,
+          "np_exponent": 0.14,
+          "uplift_ratio": 7.0,
+          "correction_ratio": 0.0,
+          "uplift_power": 3.0,
+          "correction_power": 4.5,
+          "reduced_ds": 0,
+          "assay_status": "no_qualifying_well_in_window"
+        },
+        {
+          "record_id": "kklt_one_modulus-78fa3dfb5846830faf5b",
+          "shape_block": "3/13000",
+          "w0_abs": 0.0003,
+          "np_prefactor": 1.3,
+          "np_exponent": 0.09,
+          "uplift_ratio": 7.0,
+          "correction_ratio": 0.55,
+          "uplift_power": 3.0,
+          "correction_power": 4.5,
+          "reduced_ds": 0,
+          "assay_status": "no_qualifying_well_in_window"
+        },
+        {
+          "record_id": "kklt_one_modulus-b65232e3a5268f119cf1",
+          "shape_block": "1/1300",
+          "w0_abs": 0.001,
+          "np_prefactor": 1.3,
+          "np_exponent": 0.09,
+          "uplift_ratio": 3.0,
+          "correction_ratio": 0.0,
+          "uplift_power": 3.0,
+          "correction_power": 4.5,
+          "reduced_ds": 0,
+          "assay_status": "no_qualifying_well_in_window"
+        },
+        {
+          "record_id": "kklt_one_modulus-477f8cfefcecabc82a4e",
+          "shape_block": "1/1300",
+          "w0_abs": 0.001,
+          "np_prefactor": 1.3,
+          "np_exponent": 0.14,
+          "uplift_ratio": 3.0,
+          "correction_ratio": 0.55,
+          "uplift_power": 3.0,
+          "correction_power": 4.5,
+          "reduced_ds": 0,
+          "assay_status": "no_qualifying_well_in_window"
+        },
+        {
+          "record_id": "kklt_one_modulus-54caf02ed8e37e76ef0e",
+          "shape_block": "1/1300",
+          "w0_abs": 0.001,
+          "np_prefactor": 1.3,
+          "np_exponent": 0.2,
+          "uplift_ratio": 7.0,
+          "correction_ratio": -0.55,
+          "uplift_power": 3.0,
+          "correction_power": 4.5,
+          "reduced_ds": 0,
+          "assay_status": "no_qualifying_well_in_window"
+        },
+        {
+          "record_id": "kklt_one_modulus-c8d952dcc6d15fa00cae",
+          "shape_block": "1/1300",
+          "w0_abs": 0.001,
+          "np_prefactor": 1.3,
+          "np_exponent": 0.09,
+          "uplift_ratio": 7.0,
+          "correction_ratio": 0.0,
+          "uplift_power": 3.0,
+          "correction_power": 4.5,
+          "reduced_ds": 0,
+          "assay_status": "no_qualifying_well_in_window"
+        },
+        {
+          "record_id": "kklt_one_modulus-4d7fcdd899e5f13e2d19",
+          "shape_block": "1/1300",
+          "w0_abs": 0.001,
+          "np_prefactor": 1.3,
+          "np_exponent": 0.14,
+          "uplift_ratio": 7.0,
+          "correction_ratio": 0.55,
+          "uplift_power": 3.0,
+          "correction_power": 4.5,
+          "reduced_ds": 0,
+          "assay_status": "no_qualifying_well_in_window"
+        },
+        {
+          "record_id": "kklt_one_modulus-a7325a2dfb61384ed202",
+          "shape_block": "1/1000",
+          "w0_abs": 0.001,
+          "np_prefactor": 1.0,
+          "np_exponent": 0.06,
+          "uplift_ratio": 3.0,
+          "correction_ratio": 0.0,
+          "uplift_power": 3.0,
+          "correction_power": 4.5,
+          "reduced_ds": 0,
+          "assay_status": "no_qualifying_well_in_window"
+        },
+        {
+          "record_id": "kklt_one_modulus-0d79ff91558e4176d1ce",
+          "shape_block": "1/1000",
+          "w0_abs": 0.001,
+          "np_prefactor": 1.0,
+          "np_exponent": 0.06,
+          "uplift_ratio": 3.0,
+          "correction_ratio": 0.55,
+          "uplift_power": 3.0,
+          "correction_power": 4.5,
+          "reduced_ds": 0,
+          "assay_status": "no_qualifying_well_in_window"
+        },
+        {
+          "record_id": "kklt_one_modulus-02ad42f89ae436428ef2",
+          "shape_block": "1/1000",
+          "w0_abs": 0.001,
+          "np_prefactor": 1.0,
+          "np_exponent": 0.14,
+          "uplift_ratio": 7.0,
+          "correction_ratio": -0.55,
+          "uplift_power": 3.0,
+          "correction_power": 4.5,
+          "reduced_ds": 0,
+          "assay_status": "no_qualifying_well_in_window"
+        },
+        {
+          "record_id": "kklt_one_modulus-3bb0d803e15483415c40",
+          "shape_block": "1/1000",
+          "w0_abs": 0.001,
+          "np_prefactor": 1.0,
+          "np_exponent": 0.09,
+          "uplift_ratio": 7.0,
+          "correction_ratio": 0.0,
+          "uplift_power": 3.0,
+          "correction_power": 4.5,
+          "reduced_ds": 0,
+          "assay_status": "no_qualifying_well_in_window"
+        },
+        {
+          "record_id": "kklt_one_modulus-28a9367d812934649003",
+          "shape_block": "1/1000",
+          "w0_abs": 0.001,
+          "np_prefactor": 1.0,
+          "np_exponent": 0.06,
+          "uplift_ratio": 7.0,
+          "correction_ratio": 0.55,
+          "uplift_power": 3.0,
+          "correction_power": 4.5,
+          "reduced_ds": 0,
+          "assay_status": "no_qualifying_well_in_window"
+        },
+        {
+          "record_id": "kklt_one_modulus-9a401f7a098c615423fe",
+          "shape_block": "1/850",
+          "w0_abs": 0.001,
+          "np_prefactor": 0.85,
+          "np_exponent": 0.09,
+          "uplift_ratio": 3.0,
+          "correction_ratio": -0.55,
+          "uplift_power": 3.0,
+          "correction_power": 4.5,
+          "reduced_ds": 0,
+          "assay_status": "no_qualifying_well_in_window"
+        }
+      ]
+    },
+    "by_block": [
+      {
+        "block": "3/13000",
+        "rule": 0.9583333333333333,
+        "baseline": 0.5
+      },
+      {
+        "block": "1/1300",
+        "rule": 0.9583333333333333,
+        "baseline": 0.5
+      },
+      {
+        "block": "1/1000",
+        "rule": 0.9583333333333333,
+        "baseline": 0.5
+      },
+      {
+        "block": "1/850",
+        "rule": 0.9230769230769231,
+        "baseline": 0.5
+      }
+    ]
+  },
+  "continuous_challenge": {
+    "sampling": "120 draws, log-uniform |W0|; uniform A,a,uplift and correction within grid bounds; sample powers from grid. Conditional on |W0|<A.",
+    "seed": 142,
+    "reference_energy_baseline": {
+      "rows": 120,
+      "counts": {
+        "false_positive": 77,
+        "true_positive": 26,
+        "true_negative": 17
+      },
+      "balanced_accuracy": 0.5904255319148937,
+      "counterexamples": [
+        {
+          "record_id": "kklt_one_modulus-8efff1c92a87e96d51fd",
+          "shape_block": "7313864044693797/67410457470927820000",
+          "w0_abs": 0.00014627728089387594,
+          "np_prefactor": 1.3482091494185564,
+          "np_exponent": 0.12818755256495082,
+          "uplift_ratio": 3.402236647894262,
+          "correction_ratio": -0.17013731678091748,
+          "uplift_power": 3.0,
+          "correction_power": 4.5,
+          "reduced_ds": 0,
+          "assay_status": "no_qualifying_well_in_window"
+        },
+        {
+          "record_id": "kklt_one_modulus-0d417215b6a8e9af96c1",
+          "shape_block": "7850090273888143/394460798539383850000",
+          "w0_abs": 1.5700180547776286e-05,
+          "np_prefactor": 0.7889215970787677,
+          "np_exponent": 0.1380516885889434,
+          "uplift_ratio": 6.079056003938949,
+          "correction_ratio": 0.040849979686432225,
+          "uplift_power": 3.0,
+          "correction_power": 4.5,
+          "reduced_ds": 0,
+          "assay_status": "no_qualifying_well_in_window"
+        },
+        {
+          "record_id": "kklt_one_modulus-973930d8ea8e05d0b87e",
+          "shape_block": "701778970018157/15766125926912320000",
+          "w0_abs": 3.1580053650817065e-05,
+          "np_prefactor": 0.7094756667110544,
+          "np_exponent": 0.1040738616355492,
+          "uplift_ratio": 2.3029743701639958,
+          "correction_ratio": 0.44683812836064185,
+          "uplift_power": 3.0,
+          "correction_power": 4.5,
+          "reduced_ds": 0,
+          "assay_status": "no_qualifying_well_in_window"
+        },
+        {
+          "record_id": "kklt_one_modulus-2567fbeb86eaada7fd6f",
+          "shape_block": "3448653008755329/138209796202299920000",
+          "w0_abs": 3.448653008755329e-05,
+          "np_prefactor": 1.3820979620229992,
+          "np_exponent": 0.1923899720658752,
+          "uplift_ratio": 5.5675676844132065,
+          "correction_ratio": -0.13367631005706976,
+          "uplift_power": 3.0,
+          "correction_power": 4.5,
+          "reduced_ds": 0,
+          "assay_status": "no_qualifying_well_in_window"
+        },
+        {
+          "record_id": "kklt_one_modulus-e57bccc0e52bf8bb89ed",
+          "shape_block": "380711332575614/1558202445118787875",
+          "w0_abs": 0.0003045690660604912,
+          "np_prefactor": 1.2465619560950303,
+          "np_exponent": 0.1382560539455615,
+          "uplift_ratio": 2.8476630478412686,
+          "correction_ratio": -0.08893868713411979,
+          "uplift_power": 3.0,
+          "correction_power": 4.5,
+          "reduced_ds": 0,
+          "assay_status": "no_qualifying_well_in_window"
+        },
+        {
+          "record_id": "kklt_one_modulus-fae48e1c165006056430",
+          "shape_block": "452343578038999/31780720491799047500",
+          "w0_abs": 1.809374312155996e-05,
+          "np_prefactor": 1.2712288196719619,
+          "np_exponent": 0.07513381292116283,
+          "uplift_ratio": 4.361651692630946,
+          "correction_ratio": -0.03622270249572945,
+          "uplift_power": 3.0,
+          "correction_power": 4.5,
+          "reduced_ds": 0,
+          "assay_status": "no_qualifying_well_in_window"
+        },
+        {
+          "record_id": "kklt_one_modulus-0186667f91c73133ddd7",
+          "shape_block": "736909959561469/24286918253682150000",
+          "w0_abs": 4.421459757368814e-05,
+          "np_prefactor": 1.457215095220929,
+          "np_exponent": 0.1392442478855316,
+          "uplift_ratio": 3.1689458095856065,
+          "correction_ratio": 0.1901096026335245,
+          "uplift_power": 3.0,
+          "correction_power": 4.5,
+          "reduced_ds": 0,
+          "assay_status": "no_qualifying_well_in_window"
+        },
+        {
+          "record_id": "kklt_one_modulus-1b7b0924dd22b1b2e7b1",
+          "shape_block": "11481517385633843/62279879333711550000",
+          "w0_abs": 0.00022963034771267686,
+          "np_prefactor": 1.245597586674231,
+          "np_exponent": 0.11458304609296055,
+          "uplift_ratio": 3.4228401971672753,
+          "correction_ratio": -0.2359287556296027,
+          "uplift_power": 3.0,
+          "correction_power": 4.5,
+          "reduced_ds": 0,
+          "assay_status": "no_qualifying_well_in_window"
+        },
+        {
+          "record_id": "kklt_one_modulus-8c7340a496ec0327ad98",
+          "shape_block": "1573214766047023/3441934283856702400",
+          "w0_abs": 0.00039330369151175575,
+          "np_prefactor": 0.8604835709641756,
+          "np_exponent": 0.1181287437247428,
+          "uplift_ratio": 3.094068637316096,
+          "correction_ratio": 0.0840835979812341,
+          "uplift_power": 3.0,
+          "correction_power": 4.5,
+          "reduced_ds": 0,
+          "assay_status": "no_qualifying_well_in_window"
+        },
+        {
+          "record_id": "kklt_one_modulus-16e17f5ee677ce524c95",
+          "shape_block": "2946392393377873/197328482918808387500",
+          "w0_abs": 2.3571139147022984e-05,
+          "np_prefactor": 1.5786278633504671,
+          "np_exponent": 0.060956624894095285,
+          "uplift_ratio": 6.8805700316129155,
+          "correction_ratio": -0.24796124400567315,
+          "uplift_power": 3.0,
+          "correction_power": 4.5,
+          "reduced_ds": 0,
+          "assay_status": "no_qualifying_well_in_window"
+        },
+        {
+          "record_id": "kklt_one_modulus-dcd437fa91c6310cd439",
+          "shape_block": "999289482171499/35282370454861432500",
+          "w0_abs": 3.997157928685996e-05,
+          "np_prefactor": 1.4112948181944573,
+          "np_exponent": 0.09129134007766822,
+          "uplift_ratio": 5.009576473518721,
+          "correction_ratio": -0.295255267834035,
+          "uplift_power": 3.0,
+          "correction_power": 4.5,
+          "reduced_ds": 0,
+          "assay_status": "no_qualifying_well_in_window"
+        },
+        {
+          "record_id": "kklt_one_modulus-4764b411f05c481c1028",
+          "shape_block": "425162615556281/2686925587664832000",
+          "w0_abs": 0.0001275487846668843,
+          "np_prefactor": 0.8060776762994496,
+          "np_exponent": 0.1936967293684077,
+          "uplift_ratio": 6.378705526559964,
+          "correction_ratio": 0.02308071693631697,
+          "uplift_power": 3.0,
+          "correction_power": 4.5,
+          "reduced_ds": 0,
+          "assay_status": "no_qualifying_well_in_window"
+        },
+        {
+          "record_id": "kklt_one_modulus-b47efcd2317f34c6d243",
+          "shape_block": "335034225932703/1889446066073935000",
+          "w0_abs": 0.0001675171129663515,
+          "np_prefactor": 0.9447230330369675,
+          "np_exponent": 0.1992083299325921,
+          "uplift_ratio": 6.440096338298687,
+          "correction_ratio": 0.20800109609345907,
+          "uplift_power": 3.0,
+          "correction_power": 4.5,
+          "reduced_ds": 0,
+          "assay_status": "no_qualifying_well_in_window"
+        },
+        {
+          "record_id": "kklt_one_modulus-2fc43a6515303f47e43e",
+          "shape_block": "27786687203467113/101907827262439940000",
+          "w0_abs": 0.00027786687203467113,
+          "np_prefactor": 1.0190782726243994,
+          "np_exponent": 0.09669476971547848,
+          "uplift_ratio": 4.1402276695738545,
+          "correction_ratio": 0.5487757211104962,
+          "uplift_power": 3.0,
+          "correction_power": 4.5,
+          "reduced_ds": 0,
+          "assay_status": "no_qualifying_well_in_window"
+        },
+        {
+          "record_id": "kklt_one_modulus-d1221f5bb23298354c94",
+          "shape_block": "1379600072592887/22343636195719316000",
+          "w0_abs": 6.898000362964435e-05,
+          "np_prefactor": 1.1171818097859658,
+          "np_exponent": 0.11389569240677164,
+          "uplift_ratio": 6.2579304999175,
+          "correction_ratio": -0.0051725970831431045,
+          "uplift_power": 3.0,
+          "correction_power": 4.5,
+          "reduced_ds": 0,
+          "assay_status": "no_qualifying_well_in_window"
+        },
+        {
+          "record_id": "kklt_one_modulus-cb228d008f1a17afb575",
+          "shape_block": "122472713222579/1220378279601713750",
+          "w0_abs": 7.838253646245056e-05,
+          "np_prefactor": 0.7810420989450968,
+          "np_exponent": 0.19703165049103485,
+          "uplift_ratio": 3.862495901803481,
+          "correction_ratio": -0.2599976735926594,
+          "uplift_power": 3.0,
+          "correction_power": 4.5,
+          "reduced_ds": 0,
+          "assay_status": "no_qualifying_well_in_window"
+        }
+      ]
+    },
+    "rule": {
+      "rows": 120,
+      "counts": {
+        "true_negative": 88,
+        "false_positive": 6,
+        "true_positive": 26
+      },
+      "balanced_accuracy": 0.9680851063829787,
+      "counterexamples": [
+        {
+          "record_id": "kklt_one_modulus-973930d8ea8e05d0b87e",
+          "shape_block": "701778970018157/15766125926912320000",
+          "w0_abs": 3.1580053650817065e-05,
+          "np_prefactor": 0.7094756667110544,
+          "np_exponent": 0.1040738616355492,
+          "uplift_ratio": 2.3029743701639958,
+          "correction_ratio": 0.44683812836064185,
+          "uplift_power": 3.0,
+          "correction_power": 4.5,
+          "reduced_ds": 0,
+          "assay_status": "no_qualifying_well_in_window"
+        },
+        {
+          "record_id": "kklt_one_modulus-e57bccc0e52bf8bb89ed",
+          "shape_block": "380711332575614/1558202445118787875",
+          "w0_abs": 0.0003045690660604912,
+          "np_prefactor": 1.2465619560950303,
+          "np_exponent": 0.1382560539455615,
+          "uplift_ratio": 2.8476630478412686,
+          "correction_ratio": -0.08893868713411979,
+          "uplift_power": 3.0,
+          "correction_power": 4.5,
+          "reduced_ds": 0,
+          "assay_status": "no_qualifying_well_in_window"
+        },
+        {
+          "record_id": "kklt_one_modulus-730179f0a0006f17be2f",
+          "shape_block": "1917106278563527/50517183409712650000",
+          "w0_abs": 5.751318835690581e-05,
+          "np_prefactor": 1.5155155022913795,
+          "np_exponent": 0.09872548964122081,
+          "uplift_ratio": 2.7952398752678773,
+          "correction_ratio": 0.14454802332009753,
+          "uplift_power": 3.0,
+          "correction_power": 4.5,
+          "reduced_ds": 0,
+          "assay_status": "no_qualifying_well_in_window"
+        },
+        {
+          "record_id": "kklt_one_modulus-12c05ceeb45806d5a85d",
+          "shape_block": "1611026450731337/2226090584936623000",
+          "w0_abs": 0.0009666158704388022,
+          "np_prefactor": 1.3356543509619738,
+          "np_exponent": 0.13250951108899053,
+          "uplift_ratio": 3.08743143638949,
+          "correction_ratio": -0.47955557052598935,
+          "uplift_power": 3.0,
+          "correction_power": 4.5,
+          "reduced_ds": 0,
+          "assay_status": "no_qualifying_well_in_window"
+        },
+        {
+          "record_id": "kklt_one_modulus-cbd7e7efac3db7dd78ac",
+          "shape_block": "5650372887948873/12915240792453275000",
+          "w0_abs": 0.0005650372887948873,
+          "np_prefactor": 1.2915240792453275,
+          "np_exponent": 0.16439681346201362,
+          "uplift_ratio": 3.168412640246426,
+          "correction_ratio": -0.2475615135520589,
+          "uplift_power": 3.0,
+          "correction_power": 4.5,
+          "reduced_ds": 0,
+          "assay_status": "no_qualifying_well_in_window"
+        },
+        {
+          "record_id": "kklt_one_modulus-c3eb9f417913fb054cdb",
+          "shape_block": "1735328580335029/2913030865526757000",
+          "w0_abs": 0.0008676642901675145,
+          "np_prefactor": 1.4565154327633785,
+          "np_exponent": 0.16294418635330776,
+          "uplift_ratio": 2.796428560769011,
+          "correction_ratio": -0.30681248590758087,
+          "uplift_power": 3.0,
+          "correction_power": 4.5,
+          "reduced_ds": 0,
+          "assay_status": "no_qualifying_well_in_window"
+        }
+      ]
+    },
+    "baseline": {
+      "rows": 120,
+      "counts": {
+        "false_positive": 87,
+        "true_positive": 26,
+        "true_negative": 7
+      },
+      "balanced_accuracy": 0.5372340425531915,
+      "counterexamples": [
+        {
+          "record_id": "kklt_one_modulus-8efff1c92a87e96d51fd",
+          "shape_block": "7313864044693797/67410457470927820000",
+          "w0_abs": 0.00014627728089387594,
+          "np_prefactor": 1.3482091494185564,
+          "np_exponent": 0.12818755256495082,
+          "uplift_ratio": 3.402236647894262,
+          "correction_ratio": -0.17013731678091748,
+          "uplift_power": 3.0,
+          "correction_power": 4.5,
+          "reduced_ds": 0,
+          "assay_status": "no_qualifying_well_in_window"
+        },
+        {
+          "record_id": "kklt_one_modulus-0d417215b6a8e9af96c1",
+          "shape_block": "7850090273888143/394460798539383850000",
+          "w0_abs": 1.5700180547776286e-05,
+          "np_prefactor": 0.7889215970787677,
+          "np_exponent": 0.1380516885889434,
+          "uplift_ratio": 6.079056003938949,
+          "correction_ratio": 0.040849979686432225,
+          "uplift_power": 3.0,
+          "correction_power": 4.5,
+          "reduced_ds": 0,
+          "assay_status": "no_qualifying_well_in_window"
+        },
+        {
+          "record_id": "kklt_one_modulus-973930d8ea8e05d0b87e",
+          "shape_block": "701778970018157/15766125926912320000",
+          "w0_abs": 3.1580053650817065e-05,
+          "np_prefactor": 0.7094756667110544,
+          "np_exponent": 0.1040738616355492,
+          "uplift_ratio": 2.3029743701639958,
+          "correction_ratio": 0.44683812836064185,
+          "uplift_power": 3.0,
+          "correction_power": 4.5,
+          "reduced_ds": 0,
+          "assay_status": "no_qualifying_well_in_window"
+        },
+        {
+          "record_id": "kklt_one_modulus-2567fbeb86eaada7fd6f",
+          "shape_block": "3448653008755329/138209796202299920000",
+          "w0_abs": 3.448653008755329e-05,
+          "np_prefactor": 1.3820979620229992,
+          "np_exponent": 0.1923899720658752,
+          "uplift_ratio": 5.5675676844132065,
+          "correction_ratio": -0.13367631005706976,
+          "uplift_power": 3.0,
+          "correction_power": 4.5,
+          "reduced_ds": 0,
+          "assay_status": "no_qualifying_well_in_window"
+        },
+        {
+          "record_id": "kklt_one_modulus-e57bccc0e52bf8bb89ed",
+          "shape_block": "380711332575614/1558202445118787875",
+          "w0_abs": 0.0003045690660604912,
+          "np_prefactor": 1.2465619560950303,
+          "np_exponent": 0.1382560539455615,
+          "uplift_ratio": 2.8476630478412686,
+          "correction_ratio": -0.08893868713411979,
+          "uplift_power": 3.0,
+          "correction_power": 4.5,
+          "reduced_ds": 0,
+          "assay_status": "no_qualifying_well_in_window"
+        },
+        {
+          "record_id": "kklt_one_modulus-d8880f10af9ee8c3cdaf",
+          "shape_block": "4525938032093527/16814374920381687000",
+          "w0_abs": 0.0004525938032093527,
+          "np_prefactor": 1.6814374920381687,
+          "np_exponent": 0.17599774506898389,
+          "uplift_ratio": 0.26746239990751364,
+          "correction_ratio": -0.032207576589185716,
+          "uplift_power": 3.0,
+          "correction_power": 4.5,
+          "reduced_ds": 0,
+          "assay_status": "no_qualifying_well_in_window"
+        },
+        {
+          "record_id": "kklt_one_modulus-fae48e1c165006056430",
+          "shape_block": "452343578038999/31780720491799047500",
+          "w0_abs": 1.809374312155996e-05,
+          "np_prefactor": 1.2712288196719619,
+          "np_exponent": 0.07513381292116283,
+          "uplift_ratio": 4.361651692630946,
+          "correction_ratio": -0.03622270249572945,
+          "uplift_power": 3.0,
+          "correction_power": 4.5,
+          "reduced_ds": 0,
+          "assay_status": "no_qualifying_well_in_window"
+        },
+        {
+          "record_id": "kklt_one_modulus-0186667f91c73133ddd7",
+          "shape_block": "736909959561469/24286918253682150000",
+          "w0_abs": 4.421459757368814e-05,
+          "np_prefactor": 1.457215095220929,
+          "np_exponent": 0.1392442478855316,
+          "uplift_ratio": 3.1689458095856065,
+          "correction_ratio": 0.1901096026335245,
+          "uplift_power": 3.0,
+          "correction_power": 4.5,
+          "reduced_ds": 0,
+          "assay_status": "no_qualifying_well_in_window"
+        },
+        {
+          "record_id": "kklt_one_modulus-1b7b0924dd22b1b2e7b1",
+          "shape_block": "11481517385633843/62279879333711550000",
+          "w0_abs": 0.00022963034771267686,
+          "np_prefactor": 1.245597586674231,
+          "np_exponent": 0.11458304609296055,
+          "uplift_ratio": 3.4228401971672753,
+          "correction_ratio": -0.2359287556296027,
+          "uplift_power": 3.0,
+          "correction_power": 4.5,
+          "reduced_ds": 0,
+          "assay_status": "no_qualifying_well_in_window"
+        },
+        {
+          "record_id": "kklt_one_modulus-8c7340a496ec0327ad98",
+          "shape_block": "1573214766047023/3441934283856702400",
+          "w0_abs": 0.00039330369151175575,
+          "np_prefactor": 0.8604835709641756,
+          "np_exponent": 0.1181287437247428,
+          "uplift_ratio": 3.094068637316096,
+          "correction_ratio": 0.0840835979812341,
+          "uplift_power": 3.0,
+          "correction_power": 4.5,
+          "reduced_ds": 0,
+          "assay_status": "no_qualifying_well_in_window"
+        },
+        {
+          "record_id": "kklt_one_modulus-16e17f5ee677ce524c95",
+          "shape_block": "2946392393377873/197328482918808387500",
+          "w0_abs": 2.3571139147022984e-05,
+          "np_prefactor": 1.5786278633504671,
+          "np_exponent": 0.060956624894095285,
+          "uplift_ratio": 6.8805700316129155,
+          "correction_ratio": -0.24796124400567315,
+          "uplift_power": 3.0,
+          "correction_power": 4.5,
+          "reduced_ds": 0,
+          "assay_status": "no_qualifying_well_in_window"
+        },
+        {
+          "record_id": "kklt_one_modulus-dcd437fa91c6310cd439",
+          "shape_block": "999289482171499/35282370454861432500",
+          "w0_abs": 3.997157928685996e-05,
+          "np_prefactor": 1.4112948181944573,
+          "np_exponent": 0.09129134007766822,
+          "uplift_ratio": 5.009576473518721,
+          "correction_ratio": -0.295255267834035,
+          "uplift_power": 3.0,
+          "correction_power": 4.5,
+          "reduced_ds": 0,
+          "assay_status": "no_qualifying_well_in_window"
+        },
+        {
+          "record_id": "kklt_one_modulus-4764b411f05c481c1028",
+          "shape_block": "425162615556281/2686925587664832000",
+          "w0_abs": 0.0001275487846668843,
+          "np_prefactor": 0.8060776762994496,
+          "np_exponent": 0.1936967293684077,
+          "uplift_ratio": 6.378705526559964,
+          "correction_ratio": 0.02308071693631697,
+          "uplift_power": 3.0,
+          "correction_power": 4.5,
+          "reduced_ds": 0,
+          "assay_status": "no_qualifying_well_in_window"
+        },
+        {
+          "record_id": "kklt_one_modulus-b47efcd2317f34c6d243",
+          "shape_block": "335034225932703/1889446066073935000",
+          "w0_abs": 0.0001675171129663515,
+          "np_prefactor": 0.9447230330369675,
+          "np_exponent": 0.1992083299325921,
+          "uplift_ratio": 6.440096338298687,
+          "correction_ratio": 0.20800109609345907,
+          "uplift_power": 3.0,
+          "correction_power": 4.5,
+          "reduced_ds": 0,
+          "assay_status": "no_qualifying_well_in_window"
+        },
+        {
+          "record_id": "kklt_one_modulus-2fc43a6515303f47e43e",
+          "shape_block": "27786687203467113/101907827262439940000",
+          "w0_abs": 0.00027786687203467113,
+          "np_prefactor": 1.0190782726243994,
+          "np_exponent": 0.09669476971547848,
+          "uplift_ratio": 4.1402276695738545,
+          "correction_ratio": 0.5487757211104962,
+          "uplift_power": 3.0,
+          "correction_power": 4.5,
+          "reduced_ds": 0,
+          "assay_status": "no_qualifying_well_in_window"
+        },
+        {
+          "record_id": "kklt_one_modulus-d1221f5bb23298354c94",
+          "shape_block": "1379600072592887/22343636195719316000",
+          "w0_abs": 6.898000362964435e-05,
+          "np_prefactor": 1.1171818097859658,
+          "np_exponent": 0.11389569240677164,
+          "uplift_ratio": 6.2579304999175,
+          "correction_ratio": -0.0051725970831431045,
+          "uplift_power": 3.0,
+          "correction_power": 4.5,
+          "reduced_ds": 0,
+          "assay_status": "no_qualifying_well_in_window"
+        }
+      ]
+    }
+  },
+  "audit_witnesses": [
+    {
+      "record_id": "kklt_one_modulus-3ea8d35ea19a90414372",
+      "w0_abs": 0.0003,
+      "np_prefactor": 1.3,
+      "np_exponent": 0.14,
+      "uplift_ratio": 0.7,
+      "correction_ratio": 0.55,
+      "uplift_power": 3.0,
+      "correction_power": 4.5,
+      "tau_min": 76.28948993292133,
+      "v_min": 1.277824984393067e-14,
+      "barrier_height": 1.621041555004489e-14,
+      "correction_bound": {
+        "y_interval": [
+          1.0202146228561897,
+          1.0240426304983432
+        ],
+        "extra_abs_correction_ratio_strictly_below": 0.0629600305946377,
+        "power": 4.5
+      }
+    },
+    {
+      "record_id": "kklt_one_modulus-74c5dddf696b690b6ee0",
+      "w0_abs": 0.0003,
+      "np_prefactor": 1.3,
+      "np_exponent": 0.14,
+      "uplift_ratio": 1.05,
+      "correction_ratio": 0.0,
+      "uplift_power": 3.0,
+      "correction_power": 4.5,
+      "tau_min": 75.67572488661689,
+      "v_min": 1.854352312940342e-15,
+      "barrier_height": 2.5218711500429516e-14,
+      "correction_bound": {
+        "y_interval": [
+          1.0119913823490994,
+          1.0158193899912529
+        ],
+        "extra_abs_correction_ratio_strictly_below": 0.025572962508690497,
+        "power": 4.5
+      }
+    },
+    {
+      "record_id": "kklt_one_modulus-9af743ba048190319d6a",
+      "w0_abs": 0.0003,
+      "np_prefactor": 1.3,
+      "np_exponent": 0.14,
+      "uplift_ratio": 1.05,
+      "correction_ratio": 0.55,
+      "uplift_power": 3.0,
+      "correction_power": 4.5,
+      "tau_min": 76.89379483709891,
+      "v_min": 3.2893468512295965e-14,
+      "barrier_height": 8.986398904409645e-15,
+      "correction_bound": {
+        "y_interval": [
+          1.028311116126029,
+          1.0321391237681825
+        ],
+        "extra_abs_correction_ratio_strictly_below": 0.048879771534686506,
+        "power": 4.5
+      }
+    }
+  ]
+}

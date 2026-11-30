@@ -1,0 +1,156 @@
+{
+  "snapshots": {
+    "ks4d": {
+      "file": "v05.gz",
+      "sha256": "d4f54897e1e582dd979c825c9d7661e9135bf3c8dec9e7bcc3ad7776ecb354cb",
+      "url": "https://quark.itp.tuwien.ac.at/~kreuzer/V/v05.gz",
+      "rows": 1561
+    },
+    "eks2023": {
+      "base_url": "https://raw.githubusercontent.com/ml4physics/JAXvacua/7caa31fc44e0c6fd81370ece1212944eec461202/",
+      "files": [
+        {
+          "file": "2307.15749_W0/model_h12_2_h11_120/file_0.p",
+          "total_rows": 12553,
+          "n_selected": 64,
+          "sha256": "d807277e55873ef41970871b4b5c126e371272b3e023dae8ae91e4275b3ef22f"
+        },
+        {
+          "file": "2307.15749_W0/model_h12_2_h11_128/file_0.p",
+          "total_rows": 10469,
+          "n_selected": 64,
+          "sha256": "59d6acd05825e57df7e8a9bc689605e2cd400ab87e8ef959da3879142819d9fb"
+        },
+        {
+          "file": "2307.15749_W0/model_h12_2_h11_132/file_0.p",
+          "total_rows": 10191,
+          "n_selected": 64,
+          "sha256": "0b96f91cf0c28771140a15aecb6b7f8a8d2224e5c3fe34577ea2437426580bc4"
+        },
+        {
+          "file": "2307.15749_W0/model_h12_2_h11_144/file_0.p",
+          "total_rows": 11875,
+          "n_selected": 64,
+          "sha256": "093c317f698345852963b7ccb23a85391eb42fcab073edbe78dc41f08a6da3d8"
+        },
+        {
+          "file": "2307.15749_W0/model_h12_2_h11_272/file_0.p",
+          "total_rows": 10052,
+          "n_selected": 64,
+          "sha256": "292176b22c66326c66a54cba0b741b9f83e0bba6b3ba5e371c627fd96f7db5c6"
+        },
+        {
+          "file": "2307.15749_W0/model_h12_3_h11_107/file_0.p",
+          "total_rows": 13392,
+          "n_selected": 64,
+          "sha256": "9a0623175eff06155c5e18e8b20a6cbb7c0c037ee23c2a64e61be0485f751cb4"
+        },
+        {
+          "file": "2307.15749_W0/model_h12_3_h11_115/file_0.p",
+          "total_rows": 10321,
+          "n_selected": 64,
+          "sha256": "6e0a7fa22b50ef5ad65c57604014a4f32362e32727e6cd156fb00d5d3eae1775"
+        },
+        {
+          "file": "2307.15749_W0/model_h12_3_h11_119/file_0.p",
+          "total_rows": 12903,
+          "n_selected": 64,
+          "sha256": "fc0a26ccd260596d787811fafdcac6f28b7279ad9903d9e6626efda903281c45"
+        },
+        {
+          "file": "2307.15749_W0/model_h12_3_h11_243/file_142.p",
+          "total_rows": 14980,
+          "n_selected": 64,
+          "sha256": "c5a8065b832344cee49f0f90191e6cf78a27f6b4b96a73179265cd44e7938617"
+        },
+        {
+          "file": "2307.15749_W0/model_h12_3_h11_99/file_0.p",
+          "total_rows": 7649,
+          "n_selected": 64,
+          "sha256": "964643506cc528b96598ece4ae7d8b7c32926c54143e35d4abc7ef9e7f26877c"
+        },
+        {
+          "file": "2307.15749_W0/model_h12_4_h11_118/file_88.p",
+          "total_rows": 16900,
+          "n_selected": 64,
+          "sha256": "0c4fbe49a1147403f6c8c5de4c9d8d008aa57274be30c5d8703e995e15607f45"
+        },
+        {
+          "file": "2307.15749_W0/model_h12_4_h11_122/file_0.p",
+          "total_rows": 5746,
+          "n_selected": 64,
+          "sha256": "1c02568b68ee61d4da95627d0d01c955c09b79a5f2462e6e0281079fb7635a81"
+        },
+        {
+          "file": "2307.15749_W0/model_h12_4_h11_130/file_0.p",
+          "total_rows": 357,
+          "n_selected": 64,
+          "sha256": "e86da8000a4454ad8f9881f955dc87bdd874e07bafe2da3a5f73f9bc41877f0c"
+        },
+        {
+          "file": "2307.15749_W0/model_h12_4_h11_142/file_0.p",
+          "total_rows": 3536,
+          "n_selected": 64,
+          "sha256": "685b3e60a507d2802e3c43b20a95b54b46bd2ef0f08067d8213507010f5e5765"
+        },
+        {
+          "file": "2307.15749_W0/model_h12_4_h11_98/file_0.p",
+          "total_rows": 3111,
+          "n_selected": 64,
+          "sha256": "ee6b75848e38d12c228e5335312fddde0537b2dde6064d9eca870014dcfa6dd1"
+        },
+        {
+          "file": "2307.15749_W0/model_h12_5_h11_149/file_0.p",
+          "total_rows": 527,
+          "n_selected": 64,
+          "sha256": "02dd3a255b2d1b04ee06a8b8a6a5b232f3963b66f50dceef796419a97a0cfd7b"
+        },
+        {
+          "file": "2307.15749_W0/model_h12_5_h11_153/file_0.p",
+          "total_rows": 672,
+          "n_selected": 64,
+          "sha256": "00fc199f716789fd10fce65336f94b4e182b4cf3df0eb5a39873902c0ca1523c"
+        },
+        {
+          "file": "2307.15749_W0/model_h12_5_h11_165/file_0.p",
+          "total_rows": 800,
+          "n_selected": 64,
+          "sha256": "39b2af9bf1b52665fee013355e1e889945699ec1b415b3bbb75f3a6b849170d0"
+        },
+        {
+          "file": "2307.15749_W0/model_h12_5_h11_213/file_0.p",
+          "total_rows": 679,
+          "n_selected": 64,
+          "sha256": "ee87f5eeb438a5007e1458ef2bd8f31c575bb0b5b5bebf0bed72f8407cd30ea8"
+        },
+        {
+          "file": "2307.15749_W0/model_h12_5_h11_89/file_0.p",
+          "total_rows": 150,
+          "n_selected": 64,
+          "sha256": "af6ce584ec21d3a66fea9756a212a0d3fd28559e56356fdb65419af467da3680"
+        }
+      ],
+      "selection": "For each selected shard, sort zero-based source row indices i by SHA256(UTF-8(model_directory + \"/\" + decimal_shard_number + \"/\" + decimal_i)). Take the first 64, then export in source order."
+    },
+    "mmns2024": {
+      "url": "https://raw.githubusercontent.com/AndreasSchachner/kklt_de_sitter_vacua/83c2eb2e24fddad696424cf851fb130c67321ffa/data/dS_examples/data.p",
+      "sha256": "2c1e8871bbcc6c2636599060b4ab11c1082b58a88d75db74633f1ea2c6632b84",
+      "paper": "https://arxiv.org/html/2406.13751v2",
+      "rows": 5,
+      "derived_geometry": "CYTools 1.4.12 on released dS and mirror triangulations; see data README for lattice basis and integral sparse tensor conventions"
+    }
+  },
+  "local_sha256": {
+    "v05.gz": "d4f54897e1e582dd979c825c9d7661e9135bf3c8dec9e7bcc3ad7776ecb354cb",
+    "jax_flux.jsonl.gz": "0f857928785b533c33d4b35e3a78d1bca654f353fb53fd2ba90a2c64b7756aa8",
+    "published_candidates.jsonl": "665b0ab84cbd2290581d28ec50af7534170176af663b14a551f696f57126190a",
+    "mirror_quintic_ray.json": "36fe57280201698058b53dce86699bcd445e231623e142b0ef866700db1bc2da"
+  },
+  "derived_mirror_quintic_ray": {
+    "parent": "ks4d:v05:3",
+    "software": "CYTools 1.4.12",
+    "triangulation": "one FRST of the polar in the bundled point order; full simplices in artifact",
+    "geometry": "toric ambient Kahler cone restricted to anticanonical hypersurface",
+    "file": "mirror_quintic_ray.json"
+  }
+}

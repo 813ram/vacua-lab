@@ -1,0 +1,12 @@
+# Local feedback, live results, and server state
+/.lab-data/
+
+# Local configuration, environments, and Python caches
+.env
+.env.*
+!.env.example
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.DS_Store

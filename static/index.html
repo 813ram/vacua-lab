@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#142d27">
+  <title>Vacua · Research workspace</title>
+  <link rel="icon" href="mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="details.css">
+  <script src="chart.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to research workspace</a>
+<div class="app-shell">
+  <aside class="sidebar" id="sidebar" aria-label="Workspace navigation">
+    <a class="brand" href="#overview" aria-label="Vacua home">
+      <img class="brand-mark" src="mark.svg" alt="" width="43" height="43">
+      <span><span class="brand-name">Vacua</span><span class="brand-sub">Research workspace</span></span>
+    </a>
+    <div class="nav-label">Workspace</div>
+    <nav id="main-nav" aria-label="Research views"></nav>
+    <div class="nav-label secondary-nav-label">Collaboration</div>
+    <nav id="notes-nav" aria-label="Feedback"></nav>
+    <button type="button" class="geometry-card" data-action="stage" data-id="geometry" aria-label="Inspect the active mirror-quintic geometry">
+      <span class="geom-label">Active geometry</span>
+      <svg viewBox="0 0 182 90" aria-hidden="true">
+        <defs><pattern id="lattice" width="13" height="13" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r=".8" fill="#73907e" opacity=".5"/></pattern></defs>
+        <rect width="182" height="90" fill="url(#lattice)"/>
+        <g stroke="#b1cd99" fill="none" stroke-width="1.05"><path d="m22 64 56-54 77 22-39 48-94-16 133-32M78 10l38 70M22 64l64-18 69-14M78 10l8 36 30 34"/></g>
+        <g fill="#daf1b3"><circle cx="22" cy="64" r="2.4"/><circle cx="78" cy="10" r="2.4"/><circle cx="155" cy="32" r="2.4"/><circle cx="116" cy="80" r="2.4"/><circle cx="86" cy="46" r="2.4"/></g>
+      </svg><strong>Mirror quintic</strong><small>h¹¹ = 101 &nbsp;·&nbsp; h²¹ = 1</small>
+    </button>
+    <div class="sidebar-foot">
+      <span class="engine-glyph" id="engine-glyph" aria-hidden="true"></span>
+      <span><strong>Local research engine</strong><small id="connection">Connecting…</small></span>
+    </div>
+  </aside>
+  <button class="sidebar-shade" aria-label="Close navigation" data-action="close-nav" hidden></button>
+  <div class="workspace">
+    <header class="topbar">
+      <button type="button" class="mobile-toggle" data-action="menu" aria-label="Open navigation" aria-expanded="false">☰</button>
+      <div class="crumbs"><span class="crumb-emblem" aria-hidden="true"></span><span>Workspace</span><span aria-hidden="true">/</span><strong id="breadcrumb">Overview</strong></div>
+      <label class="run-switch"><span class="sr-only">Selected research run</span><span class="run-switch-icon" aria-hidden="true"></span><select id="run-picker" disabled><option>Loading run…</option></select></label>
+    </header>
+    <main class="main" id="main" tabindex="-1" aria-busy="true"><p>Opening research workspace…</p></main>
+  </div>
+</div>
+<dialog class="modal" id="dialog" aria-labelledby="dialog-title"><div id="dialog-content"></div></dialog>
+<div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+</body>
+</html>

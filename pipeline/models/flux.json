@@ -1,0 +1,9 @@
+{
+  "model": "kst_isotropic_flux",
+  "grid": {
+    "rr_a": [2, 4],
+    "rr_b0": [2, 4, 6, 8],
+    "ns_c0": [2, 4],
+    "ns_minus_d": [2, 4]
+  }
+}

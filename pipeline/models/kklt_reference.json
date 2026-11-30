@@ -1,0 +1,12 @@
+{
+  "model": "kklt_one_modulus",
+  "grid": {
+    "w0_abs": [0.0001],
+    "np_prefactor": [1.0],
+    "np_exponent": [0.1],
+    "uplift_d": [0, 0.000000003],
+    "uplift_power": [3],
+    "correction_ratio": [0],
+    "correction_power": [4.5]
+  }
+}

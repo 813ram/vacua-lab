@@ -1,0 +1,11 @@
+{
+  "model": "one_modulus_bulk",
+  "grid": {
+    "h11": [1],
+    "kappa111": [1, 5],
+    "divisor_multiple": [1],
+    "throat_m": [12, 24],
+    "throat_k": [8],
+    "g_s": [0.1]
+  }
+}

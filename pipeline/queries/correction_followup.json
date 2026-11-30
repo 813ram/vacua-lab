@@ -1,0 +1,12 @@
+{
+  "hypothesis": "On h11=1 hypersurfaces admitting a one-modulus KKLT reduction, the independently constructed positive well tolerates an extra correction of the specified power up to at least 0.01 in normalized units.",
+  "assumptions": "Each survivor needs an orientifold, flux solution, nonperturbative prefactor and exponent, uplift, and a justified correction ansatz with power 4.5. Compute a fresh well and coefficient bound on that model. 0.01 is an analyst-selected screening objective.",
+  "target_tier": "geometry",
+  "target_source": "ks4d",
+  "fields": ["h11","well_bound_at_power_4p5"],
+  "conditions": [
+    {"op":"value","fields":["h11"],"cmp":">=","cut":1},
+    {"op":"value","fields":["h11"],"cmp":"<=","cut":1},
+    {"op":"value","fields":["well_bound_at_power_4p5"],"cmp":">=","cut":0.01}
+  ]
+}

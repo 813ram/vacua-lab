@@ -1,0 +1,10 @@
+{
+  "source":"ks4d",
+  "tier":"geometry",
+  "assumption":"Retrieve one-complex-structure-modulus records in the five-vertex shard whose primitive simplex weights are all one. Vertex identification is required before using the mirror-quintic periods.",
+  "conditions":[
+    {"op":"value","fields":["h21"],"cmp":"<=","cut":1},
+    {"op":"value","fields":["h21"],"cmp":">=","cut":1},
+    {"op":"value","fields":["simplex_max_weight"],"cmp":"<=","cut":1}
+  ]
+}

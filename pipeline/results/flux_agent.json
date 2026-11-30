@@ -1,0 +1,855 @@
+{
+  "status": "evaluated",
+  "model": "gemma3:4b",
+  "cohort": {
+    "tier": [
+      "flux"
+    ],
+    "source": [
+      "eks2023"
+    ],
+    "endpoint_definition": [
+      "w0_abs <= 2 in source conventions"
+    ]
+  },
+  "target": "measured_endpoint",
+  "group": "family",
+  "seed": 41,
+  "reasons": [],
+  "rounds": [
+    {
+      "round": 1,
+      "evidence": {
+        "source": "eks2023",
+        "tier": "flux",
+        "endpoint": "measured_endpoint",
+        "endpoint_definition": [
+          "w0_abs <= 2 in source conventions"
+        ],
+        "positive_label": 1,
+        "grouping_variable": "family",
+        "eligible_predictors": [
+          "n_flux",
+          "h21",
+          "flux_max_abs",
+          "flux_nonzero_fraction",
+          "flux_l1"
+        ],
+        "baseline_fields": [
+          "n_flux"
+        ],
+        "commensurate_groups": [],
+        "training_rows": 832,
+        "training_groups": 13,
+        "previous_rule": {
+          "conditions": [
+            {
+              "op": "ratio",
+              "fields": [
+                "flux_l1",
+                "h21"
+              ],
+              "cmp": "<=",
+              "cut": 29.416666666666664
+            }
+          ],
+          "expression": "(flux_l1 / h21) <= 29.416666666666664"
+        },
+        "previous_proposal_issue": null,
+        "training_examples": [
+          {
+            "features": {
+              "n_flux": 114.0,
+              "h21": 3.0,
+              "flux_max_abs": 17.0,
+              "flux_nonzero_fraction": 0.9375,
+              "flux_l1": 80.0
+            },
+            "label": 0,
+            "prior_prediction": true
+          },
+          {
+            "features": {
+              "n_flux": 47.0,
+              "h21": 3.0,
+              "flux_max_abs": 11.0,
+              "flux_nonzero_fraction": 0.875,
+              "flux_l1": 52.0
+            },
+            "label": 0,
+            "prior_prediction": true
+          },
+          {
+            "features": {
+              "n_flux": 81.0,
+              "h21": 5.0,
+              "flux_max_abs": 15.0,
+              "flux_nonzero_fraction": 0.9166666666666666,
+              "flux_l1": 82.0
+            },
+            "label": 0,
+            "prior_prediction": true
+          },
+          {
+            "features": {
+              "n_flux": 61.0,
+              "h21": 3.0,
+              "flux_max_abs": 22.0,
+              "flux_nonzero_fraction": 0.75,
+              "flux_l1": 87.0
+            },
+            "label": 0,
+            "prior_prediction": true
+          },
+          {
+            "features": {
+              "n_flux": 103.0,
+              "h21": 3.0,
+              "flux_max_abs": 22.0,
+              "flux_nonzero_fraction": 0.8125,
+              "flux_l1": 87.0
+            },
+            "label": 0,
+            "prior_prediction": true
+          },
+          {
+            "features": {
+              "n_flux": 116.0,
+              "h21": 3.0,
+              "flux_max_abs": 16.0,
+              "flux_nonzero_fraction": 0.75,
+              "flux_l1": 64.0
+            },
+            "label": 1,
+            "prior_prediction": true
+          },
+          {
+            "features": {
+              "n_flux": 86.0,
+              "h21": 5.0,
+              "flux_max_abs": 20.0,
+              "flux_nonzero_fraction": 0.8333333333333334,
+              "flux_l1": 123.0
+            },
+            "label": 1,
+            "prior_prediction": true
+          },
+          {
+            "features": {
+              "n_flux": 76.0,
+              "h21": 3.0,
+              "flux_max_abs": 17.0,
+              "flux_nonzero_fraction": 0.9375,
+              "flux_l1": 84.0
+            },
+            "label": 1,
+            "prior_prediction": true
+          },
+          {
+            "features": {
+              "n_flux": 95.0,
+              "h21": 3.0,
+              "flux_max_abs": 13.0,
+              "flux_nonzero_fraction": 0.875,
+              "flux_l1": 71.0
+            },
+            "label": 1,
+            "prior_prediction": true
+          },
+          {
+            "features": {
+              "n_flux": 64.0,
+              "h21": 2.0,
+              "flux_max_abs": 25.0,
+              "flux_nonzero_fraction": 1.0,
+              "flux_l1": 49.0
+            },
+            "label": 1,
+            "prior_prediction": true
+          },
+          {
+            "features": {
+              "n_flux": 155.0,
+              "h21": 5.0,
+              "flux_max_abs": 61.0,
+              "flux_nonzero_fraction": 0.8333333333333334,
+              "flux_l1": 225.0
+            },
+            "label": 0,
+            "prior_prediction": false
+          },
+          {
+            "features": {
+              "n_flux": 121.0,
+              "h21": 4.0,
+              "flux_max_abs": 98.0,
+              "flux_nonzero_fraction": 0.95,
+              "flux_l1": 283.0
+            },
+            "label": 0,
+            "prior_prediction": false
+          },
+          {
+            "features": {
+              "n_flux": 87.0,
+              "h21": 4.0,
+              "flux_max_abs": 141.0,
+              "flux_nonzero_fraction": 0.95,
+              "flux_l1": 323.0
+            },
+            "label": 0,
+            "prior_prediction": false
+          },
+          {
+            "features": {
+              "n_flux": 126.0,
+              "h21": 3.0,
+              "flux_max_abs": 54.0,
+              "flux_nonzero_fraction": 0.8125,
+              "flux_l1": 107.0
+            },
+            "label": 0,
+            "prior_prediction": false
+          },
+          {
+            "features": {
+              "n_flux": 121.0,
+              "h21": 4.0,
+              "flux_max_abs": 59.0,
+              "flux_nonzero_fraction": 0.9,
+              "flux_l1": 286.0
+            },
+            "label": 0,
+            "prior_prediction": false
+          },
+          {
+            "features": {
+              "n_flux": 114.0,
+              "h21": 5.0,
+              "flux_max_abs": 83.0,
+              "flux_nonzero_fraction": 1.0,
+              "flux_l1": 326.0
+            },
+            "label": 1,
+            "prior_prediction": false
+          },
+          {
+            "features": {
+              "n_flux": 113.0,
+              "h21": 4.0,
+              "flux_max_abs": 36.0,
+              "flux_nonzero_fraction": 0.75,
+              "flux_l1": 174.0
+            },
+            "label": 1,
+            "prior_prediction": false
+          },
+          {
+            "features": {
+              "n_flux": 55.0,
+              "h21": 4.0,
+              "flux_max_abs": 30.0,
+              "flux_nonzero_fraction": 0.95,
+              "flux_l1": 172.0
+            },
+            "label": 1,
+            "prior_prediction": false
+          },
+          {
+            "features": {
+              "n_flux": 89.0,
+              "h21": 5.0,
+              "flux_max_abs": 27.0,
+              "flux_nonzero_fraction": 0.875,
+              "flux_l1": 149.0
+            },
+            "label": 1,
+            "prior_prediction": false
+          },
+          {
+            "features": {
+              "n_flux": 92.0,
+              "h21": 4.0,
+              "flux_max_abs": 37.0,
+              "flux_nonzero_fraction": 0.95,
+              "flux_l1": 160.0
+            },
+            "label": 1,
+            "prior_prediction": false
+          }
+        ]
+      },
+      "provider": "gemma3:4b",
+      "proposal_text": "{\"conditions\": [{\"op\": \"ratio\", \"fields\": [\"flux_l1\", \"h21\"], \"cmp\": \"<=\", \"cut\": 29.416666666666664}, {\"op\": \"ratio\", \"fields\": [\"flux_max_abs\", \"n_flux\"], \"cmp\": \">=\", \"cut\": 10.0}]}",
+      "rule": {
+        "conditions": [
+          {
+            "op": "ratio",
+            "fields": [
+              "flux_l1",
+              "h21"
+            ],
+            "cmp": "<=",
+            "cut": 29.416666666666664
+          },
+          {
+            "op": "ratio",
+            "fields": [
+              "flux_max_abs",
+              "n_flux"
+            ],
+            "cmp": ">=",
+            "cut": 10.0
+          }
+        ],
+        "expression": "(flux_l1 / h21) <= 29.4167 AND (flux_max_abs / n_flux) >= 10"
+      },
+      "training_balanced_accuracy": 0.5
+    },
+    {
+      "round": 2,
+      "evidence": {
+        "source": "eks2023",
+        "tier": "flux",
+        "endpoint": "measured_endpoint",
+        "endpoint_definition": [
+          "w0_abs <= 2 in source conventions"
+        ],
+        "positive_label": 1,
+        "grouping_variable": "family",
+        "eligible_predictors": [
+          "n_flux",
+          "h21",
+          "flux_max_abs",
+          "flux_nonzero_fraction",
+          "flux_l1"
+        ],
+        "baseline_fields": [
+          "n_flux"
+        ],
+        "commensurate_groups": [],
+        "training_rows": 832,
+        "training_groups": 13,
+        "previous_rule": {
+          "conditions": [
+            {
+              "op": "ratio",
+              "fields": [
+                "flux_l1",
+                "h21"
+              ],
+              "cmp": "<=",
+              "cut": 29.416666666666664
+            },
+            {
+              "op": "ratio",
+              "fields": [
+                "flux_max_abs",
+                "n_flux"
+              ],
+              "cmp": ">=",
+              "cut": 10.0
+            }
+          ],
+          "expression": "(flux_l1 / h21) <= 29.4167 AND (flux_max_abs / n_flux) >= 10"
+        },
+        "previous_proposal_issue": null,
+        "training_examples": [
+          {
+            "features": {
+              "n_flux": 62.0,
+              "h21": 3.0,
+              "flux_max_abs": 18.0,
+              "flux_nonzero_fraction": 0.9375,
+              "flux_l1": 70.0
+            },
+            "label": 0,
+            "prior_prediction": false
+          },
+          {
+            "features": {
+              "n_flux": 202.0,
+              "h21": 2.0,
+              "flux_max_abs": 32.0,
+              "flux_nonzero_fraction": 0.9166666666666666,
+              "flux_l1": 78.0
+            },
+            "label": 0,
+            "prior_prediction": false
+          },
+          {
+            "features": {
+              "n_flux": 103.0,
+              "h21": 3.0,
+              "flux_max_abs": 15.0,
+              "flux_nonzero_fraction": 0.8125,
+              "flux_l1": 61.0
+            },
+            "label": 0,
+            "prior_prediction": false
+          },
+          {
+            "features": {
+              "n_flux": 139.0,
+              "h21": 3.0,
+              "flux_max_abs": 28.0,
+              "flux_nonzero_fraction": 0.875,
+              "flux_l1": 114.0
+            },
+            "label": 0,
+            "prior_prediction": false
+          },
+          {
+            "features": {
+              "n_flux": 85.0,
+              "h21": 5.0,
+              "flux_max_abs": 28.0,
+              "flux_nonzero_fraction": 0.9583333333333334,
+              "flux_l1": 140.0
+            },
+            "label": 0,
+            "prior_prediction": false
+          },
+          {
+            "features": {
+              "n_flux": 33.0,
+              "h21": 3.0,
+              "flux_max_abs": 12.0,
+              "flux_nonzero_fraction": 0.875,
+              "flux_l1": 45.0
+            },
+            "label": 1,
+            "prior_prediction": false
+          },
+          {
+            "features": {
+              "n_flux": 92.0,
+              "h21": 4.0,
+              "flux_max_abs": 37.0,
+              "flux_nonzero_fraction": 0.95,
+              "flux_l1": 160.0
+            },
+            "label": 1,
+            "prior_prediction": false
+          },
+          {
+            "features": {
+              "n_flux": 101.0,
+              "h21": 3.0,
+              "flux_max_abs": 26.0,
+              "flux_nonzero_fraction": 0.75,
+              "flux_l1": 88.0
+            },
+            "label": 1,
+            "prior_prediction": false
+          },
+          {
+            "features": {
+              "n_flux": 78.0,
+              "h21": 2.0,
+              "flux_max_abs": 21.0,
+              "flux_nonzero_fraction": 0.9166666666666666,
+              "flux_l1": 53.0
+            },
+            "label": 1,
+            "prior_prediction": false
+          },
+          {
+            "features": {
+              "n_flux": 67.0,
+              "h21": 5.0,
+              "flux_max_abs": 29.0,
+              "flux_nonzero_fraction": 0.8333333333333334,
+              "flux_l1": 92.0
+            },
+            "label": 1,
+            "prior_prediction": false
+          }
+        ]
+      },
+      "provider": "gemma3:4b",
+      "proposal_text": "{\"conditions\": [{\"op\": \"ratio\", \"fields\": [\"flux_l1\", \"h21\"], \"cmp\": \"<=\", \"cut\": 29.416666666666664}, {\"op\": \"ratio\", \"fields\": [\"flux_max_abs\", \"n_flux\"], \"cmp\": \">=\", \"cut\": 10.0}]}",
+      "rule": {
+        "conditions": [
+          {
+            "op": "ratio",
+            "fields": [
+              "flux_l1",
+              "h21"
+            ],
+            "cmp": "<=",
+            "cut": 29.416666666666664
+          },
+          {
+            "op": "ratio",
+            "fields": [
+              "flux_max_abs",
+              "n_flux"
+            ],
+            "cmp": ">=",
+            "cut": 10.0
+          }
+        ],
+        "expression": "(flux_l1 / h21) <= 29.4167 AND (flux_max_abs / n_flux) >= 10"
+      },
+      "training_balanced_accuracy": 0.5
+    }
+  ],
+  "rule": {
+    "conditions": [
+      {
+        "op": "ratio",
+        "fields": [
+          "flux_l1",
+          "h21"
+        ],
+        "cmp": "<=",
+        "cut": 29.416666666666664
+      },
+      {
+        "op": "ratio",
+        "fields": [
+          "flux_max_abs",
+          "n_flux"
+        ],
+        "cmp": ">=",
+        "cut": 10.0
+      }
+    ],
+    "expression": "(flux_l1 / h21) <= 29.4167 AND (flux_max_abs / n_flux) >= 10"
+  },
+  "heldout": {
+    "rows": 448,
+    "candidate_evaluable_rows": 448,
+    "baseline_evaluable_rows": 448,
+    "paired_rows": 448,
+    "paired_groups": 7,
+    "estimand": "Complete paired records, weighted equally per group, then equally per endpoint class for balanced accuracy.",
+    "paired_confusion_counts": {
+      "true_positive": 0,
+      "false_positive": 0,
+      "true_negative": 373,
+      "false_negative": 75
+    },
+    "counterexamples": [],
+    "balanced_accuracy": 0.5,
+    "baseline_balanced_accuracy": 0.5270777479892761,
+    "gain": -0.02707774798927609,
+    "sensitivity": 0.0,
+    "specificity": 1.0,
+    "positive_predictive_value": null,
+    "prevalence": 0.16741071428571427,
+    "balanced_accuracy_ci95": [
+      0.5,
+      0.5
+    ],
+    "gain_ci95": [
+      -0.11054259876249395,
+      0.035603217158176936
+    ],
+    "bootstrap_valid_draws": 499,
+    "bootstrap_draws": 499,
+    "interval_method": "Percentiles from resampling entire held-out groups; draws missing either class are omitted.",
+    "paired_group_randomization_p": 0.796875,
+    "randomization_draws": 128,
+    "randomization_exact": true,
+    "null_hypothesis": "Exchanging the two frozen predictors within any held-out group leaves the joint prediction distribution unchanged."
+  },
+  "baseline_rule": {
+    "conditions": [
+      {
+        "op": "value",
+        "fields": [
+          "n_flux"
+        ],
+        "cmp": "<=",
+        "cut": 99.0
+      }
+    ],
+    "expression": "n_flux <= 99.0"
+  },
+  "symbolic_heldout": {
+    "rows": 448,
+    "candidate_evaluable_rows": 448,
+    "baseline_evaluable_rows": 448,
+    "paired_rows": 448,
+    "paired_groups": 7,
+    "estimand": "Complete paired records, weighted equally per group, then equally per endpoint class for balanced accuracy.",
+    "paired_confusion_counts": {
+      "true_positive": 35,
+      "false_positive": 130,
+      "true_negative": 243,
+      "false_negative": 40
+    },
+    "counterexamples": [
+      {
+        "id": "eks2023:model_h12_2_h11_128:0:159",
+        "group": "eks2023:model_h12_2_h11_128",
+        "values": {
+          "flux_l1": 58.0,
+          "h21": 2.0
+        }
+      },
+      {
+        "id": "eks2023:model_h12_2_h11_128:0:668",
+        "group": "eks2023:model_h12_2_h11_128",
+        "values": {
+          "flux_l1": 39.0,
+          "h21": 2.0
+        }
+      },
+      {
+        "id": "eks2023:model_h12_2_h11_128:0:1013",
+        "group": "eks2023:model_h12_2_h11_128",
+        "values": {
+          "flux_l1": 30.0,
+          "h21": 2.0
+        }
+      },
+      {
+        "id": "eks2023:model_h12_2_h11_128:0:1353",
+        "group": "eks2023:model_h12_2_h11_128",
+        "values": {
+          "flux_l1": 35.0,
+          "h21": 2.0
+        }
+      },
+      {
+        "id": "eks2023:model_h12_2_h11_128:0:2207",
+        "group": "eks2023:model_h12_2_h11_128",
+        "values": {
+          "flux_l1": 27.0,
+          "h21": 2.0
+        }
+      },
+      {
+        "id": "eks2023:model_h12_2_h11_128:0:2707",
+        "group": "eks2023:model_h12_2_h11_128",
+        "values": {
+          "flux_l1": 35.0,
+          "h21": 2.0
+        }
+      },
+      {
+        "id": "eks2023:model_h12_2_h11_128:0:2906",
+        "group": "eks2023:model_h12_2_h11_128",
+        "values": {
+          "flux_l1": 57.0,
+          "h21": 2.0
+        }
+      },
+      {
+        "id": "eks2023:model_h12_2_h11_128:0:3198",
+        "group": "eks2023:model_h12_2_h11_128",
+        "values": {
+          "flux_l1": 47.0,
+          "h21": 2.0
+        }
+      },
+      {
+        "id": "eks2023:model_h12_2_h11_128:0:3738",
+        "group": "eks2023:model_h12_2_h11_128",
+        "values": {
+          "flux_l1": 31.0,
+          "h21": 2.0
+        }
+      },
+      {
+        "id": "eks2023:model_h12_2_h11_128:0:3752",
+        "group": "eks2023:model_h12_2_h11_128",
+        "values": {
+          "flux_l1": 57.0,
+          "h21": 2.0
+        }
+      },
+      {
+        "id": "eks2023:model_h12_2_h11_128:0:4036",
+        "group": "eks2023:model_h12_2_h11_128",
+        "values": {
+          "flux_l1": 44.0,
+          "h21": 2.0
+        }
+      },
+      {
+        "id": "eks2023:model_h12_2_h11_128:0:4159",
+        "group": "eks2023:model_h12_2_h11_128",
+        "values": {
+          "flux_l1": 26.0,
+          "h21": 2.0
+        }
+      },
+      {
+        "id": "eks2023:model_h12_2_h11_128:0:5088",
+        "group": "eks2023:model_h12_2_h11_128",
+        "values": {
+          "flux_l1": 38.0,
+          "h21": 2.0
+        }
+      },
+      {
+        "id": "eks2023:model_h12_2_h11_128:0:5276",
+        "group": "eks2023:model_h12_2_h11_128",
+        "values": {
+          "flux_l1": 53.0,
+          "h21": 2.0
+        }
+      },
+      {
+        "id": "eks2023:model_h12_2_h11_128:0:5370",
+        "group": "eks2023:model_h12_2_h11_128",
+        "values": {
+          "flux_l1": 35.0,
+          "h21": 2.0
+        }
+      },
+      {
+        "id": "eks2023:model_h12_2_h11_128:0:6354",
+        "group": "eks2023:model_h12_2_h11_128",
+        "values": {
+          "flux_l1": 49.0,
+          "h21": 2.0
+        }
+      },
+      {
+        "id": "eks2023:model_h12_2_h11_128:0:6898",
+        "group": "eks2023:model_h12_2_h11_128",
+        "values": {
+          "flux_l1": 39.0,
+          "h21": 2.0
+        }
+      },
+      {
+        "id": "eks2023:model_h12_2_h11_128:0:7334",
+        "group": "eks2023:model_h12_2_h11_128",
+        "values": {
+          "flux_l1": 43.0,
+          "h21": 2.0
+        }
+      },
+      {
+        "id": "eks2023:model_h12_2_h11_128:0:8586",
+        "group": "eks2023:model_h12_2_h11_128",
+        "values": {
+          "flux_l1": 49.0,
+          "h21": 2.0
+        }
+      },
+      {
+        "id": "eks2023:model_h12_2_h11_128:0:8589",
+        "group": "eks2023:model_h12_2_h11_128",
+        "values": {
+          "flux_l1": 50.0,
+          "h21": 2.0
+        }
+      }
+    ],
+    "balanced_accuracy": 0.5590705987488829,
+    "baseline_balanced_accuracy": 0.5270777479892761,
+    "gain": 0.031992850759606783,
+    "sensitivity": 0.4666666666666667,
+    "specificity": 0.6514745308310992,
+    "positive_predictive_value": 0.21212121212121213,
+    "prevalence": 0.16741071428571427,
+    "balanced_accuracy_ci95": [
+      0.4887052341597796,
+      0.6329632199861207
+    ],
+    "gain_ci95": [
+      -0.041814420803782504,
+      0.0980978260869565
+    ],
+    "bootstrap_valid_draws": 499,
+    "bootstrap_draws": 499,
+    "interval_method": "Percentiles from resampling entire held-out groups; draws missing either class are omitted.",
+    "paired_group_randomization_p": 0.2265625,
+    "randomization_draws": 128,
+    "randomization_exact": true,
+    "null_hypothesis": "Exchanging the two frozen predictors within any held-out group leaves the joint prediction distribution unchanged."
+  },
+  "statement": "In independent groups of this cohort, (flux_l1 / h21) <= 29.4167 AND (flux_max_abs / n_flux) >= 10 predicts enrichment of measured_endpoint = 1.",
+  "counts": {
+    "input": 1280,
+    "eligible": 1280,
+    "groups": 20,
+    "positive": 211,
+    "negative": 1069
+  },
+  "split": {
+    "train_groups": [
+      "eks2023:model_h12_2_h11_120",
+      "eks2023:model_h12_2_h11_144",
+      "eks2023:model_h12_2_h11_272",
+      "eks2023:model_h12_3_h11_107",
+      "eks2023:model_h12_3_h11_115",
+      "eks2023:model_h12_3_h11_119",
+      "eks2023:model_h12_3_h11_243",
+      "eks2023:model_h12_3_h11_99",
+      "eks2023:model_h12_4_h11_118",
+      "eks2023:model_h12_4_h11_122",
+      "eks2023:model_h12_4_h11_130",
+      "eks2023:model_h12_5_h11_149",
+      "eks2023:model_h12_5_h11_89"
+    ],
+    "heldout_groups": [
+      "eks2023:model_h12_2_h11_128",
+      "eks2023:model_h12_2_h11_132",
+      "eks2023:model_h12_4_h11_142",
+      "eks2023:model_h12_4_h11_98",
+      "eks2023:model_h12_5_h11_153",
+      "eks2023:model_h12_5_h11_165",
+      "eks2023:model_h12_5_h11_213"
+    ],
+    "train_rows": 832,
+    "heldout_rows": 448
+  },
+  "excluded_features": {},
+  "baseline": {
+    "requested": [
+      "n_flux"
+    ],
+    "available": [
+      "n_flux"
+    ],
+    "full_coverage": true
+  },
+  "selected_round": 1,
+  "proposed_rule": {
+    "conditions": [
+      {
+        "op": "ratio",
+        "fields": [
+          "flux_l1",
+          "h21"
+        ],
+        "cmp": "<=",
+        "cut": 29.416666666666664
+      },
+      {
+        "op": "ratio",
+        "fields": [
+          "flux_max_abs",
+          "n_flux"
+        ],
+        "cmp": ">=",
+        "cut": 10.0
+      }
+    ],
+    "expression": "(flux_l1 / h21) <= 29.4167 AND (flux_max_abs / n_flux) >= 10"
+  },
+  "symbolic_rule": {
+    "conditions": [
+      {
+        "op": "ratio",
+        "fields": [
+          "flux_l1",
+          "h21"
+        ],
+        "cmp": "<=",
+        "cut": 29.416666666666664
+      }
+    ],
+    "expression": "(flux_l1 / h21) <= 29.416666666666664"
+  },
+  "supports_gain_over_requested_baseline": false,
+  "protocol": "Start from a training-only symbolic rule, refine on labeled training counterexamples, select by training balanced accuracy, then evaluate once on sealed groups."
+}

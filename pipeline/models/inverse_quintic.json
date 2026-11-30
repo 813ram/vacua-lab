@@ -1,0 +1,15 @@
+{
+  "geometry_id": "ks4d:v05:3",
+  "ns_e1": [3,4,5,6,8,10,12,16],
+  "rr_multiples": [1,2,3,4,5,6],
+  "rr_e0_offsets": [-1,0,1],
+  "branch_tolerances": {"relative_z":0.15,"relative_s":0.2},
+  "target_w0": [0.04,0.12],
+  "max_g_s": 0.5,
+  "charge_search_cap": 600,
+  "source_assumptions": {"basis_position":2,"dual_coxeter":6,"np_prefactor":1.0,"uplift_ratio_at_proposal":1.3,"uplift_power":3},
+  "next_power":5,
+  "next_fraction_of_reference_energy":0.001,
+  "rounds":2,
+  "batch":6
+}

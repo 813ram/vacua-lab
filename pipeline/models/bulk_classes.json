@@ -1,0 +1,24 @@
+{
+  "model": "bulk_classes",
+  "geometries": [
+    {"geometry_id":"ordinary-quintic", "source":"https://arxiv.org/abs/2003.04902", "basis":["H"],
+     "intersections":[[1,1,1,5]], "mori_generators":[[1]], "mori_complete":true},
+    {"geometry_id":"smooth-bicubic", "source":"https://arxiv.org/abs/2205.13408",
+     "basis":["H1","H2"], "intersections":[[1,1,2,3],[1,2,2,3]], "mori_generators":[[1,0],[0,1]], "mori_complete":false}
+  ],
+  "probes":[
+    {"name":"quintic-H", "geometry_id":"ordinary-quintic", "divisor":[1], "rays":[[1]]},
+    {"name":"quintic-2H", "geometry_id":"ordinary-quintic", "divisor":[2], "rays":[[1]]},
+    {"name":"bicubic-H1+H2", "geometry_id":"smooth-bicubic", "divisor":[1,1], "rays":[[1,1],[8,1]],
+     "nef_provenance":"Restriction of an ample class on P2 x P2.",
+     "kahler_ray_provenance":"The supplied rays are restrictions of positive combinations of both hyperplane classes."},
+    {"name":"bicubic-H1", "geometry_id":"smooth-bicubic", "divisor":[1,0], "rays":[[1,1],[8,1]],
+     "nef_provenance":"H1 is the pullback of the hyperplane class under projection to the first P2.",
+     "kahler_ray_provenance":"The supplied rays are restrictions of positive combinations of both hyperplane classes."}
+  ],
+  "flux_scenarios":[
+    {"name":"M12-K8", "g_s":0.1, "throat_m":12, "throat_k":8},
+    {"name":"M24-K4", "g_s":0.1, "throat_m":24, "throat_k":4}
+  ],
+  "warp_enclosures":[]
+}

@@ -1,0 +1,25 @@
+{
+  "model": "classical_kahler",
+  "geometry": {
+    "geometry_id": "ks4d:v05:4",
+    "source": "https://arxiv.org/abs/2003.04902",
+    "geometry_description": "Degree-five hypersurface in P4, hyperplane generator, one-coordinate sign involution on an invariant smooth member.",
+    "basis": ["H"],
+    "ks_vertices_m": [[1,0,0,0],[1,5,0,0],[1,0,5,0],[1,0,0,5],[-4,-5,-5,-5]],
+    "intersections": [[1,1,1,5]],
+    "mori_generators": [[1]],
+    "mori_complete": true
+  },
+  "points": [{"t": [2.0]}, {"t": [4.0]}],
+  "branes": {
+    "n_o3": 1,
+    "o7_divisors": [[1]],
+    "d7_stacks": [{"multiplicity": 4, "divisor": [1], "image": [1]}],
+    "d7_inventory_complete": true,
+    "d3_budget_quotient": 14,
+    "n_flux_cover": 0,
+    "n_d3": 14,
+    "n_anti_d3": 0,
+    "action_probes": [{"kind": "E3", "divisor": [1]}, {"kind": "gaugino", "divisor": [1], "dual_coxeter": 6}]
+  }
+}
